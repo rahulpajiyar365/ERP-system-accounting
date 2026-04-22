@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Company {
+  id             String          @id @default(uuid())
+  name           String          @unique
+  isActive       Boolean         @default(true)
+  createdAt      DateTime        @default(now()) @db.Timestamptz(6)
+  financialYears FinancialYear[]
+  users          User[]
+}
+
+model FinancialYear {
+  id        String   @id @default(uuid())
+  companyId String
+  startDate DateTime @db.Timestamptz(6)
+  endDate   DateTime @db.Timestamptz(6)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, isActive])
+}
+
+model User {
+  id                  String    @id @default(uuid())
+  username            String    @unique
+  passwordHash        String
+  role                Role      @default(ADMIN)
+  isActive            Boolean   @default(true)
+  mustChangePassword  Boolean   @default(true)
+  companyId           String
+  createdAt           DateTime  @default(now()) @db.Timestamptz(6)
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime? @db.Timestamptz(6)
+  session             Session?
+  company             Company   @relation(fields: [companyId], references: [id])
+
+  @@index([companyId])
+}
+
+model Session {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  refreshToken   String   @unique
+  ipAddress      String?
+  userAgent      String?
+  lastActivityAt DateTime @db.Timestamptz(6)
+  expiresAt      DateTime @db.Timestamptz(6)
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum Role {
+  MASTER
+  ADMIN
+  USER
+}
