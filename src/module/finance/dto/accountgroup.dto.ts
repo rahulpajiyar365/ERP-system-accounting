@@ -14,3 +14,15 @@ export type accountGroupDto = {
     schedule:number,
     primaryGroup:PrimaryGroup
 };
+export type deleteAccountGroupDto={
+    accountGroupId:string
+}
+
+export type updateAccountGroupDto={
+    accountGroupId: string;
+    schedule?: number;
+    primaryGroup?: PrimaryGroup;
+}
+export type searchAccountGroupDataDto={
+    search:string;
+}

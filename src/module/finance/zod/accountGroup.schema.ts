@@ -9,3 +9,29 @@ export const accountGroupSchmea = z.object({
     schedule:z.number().int().positive(),
     primaryGroup: z.enum(PrimaryGroup),
 });
+
+export const updateAccountGroupSchema = z
+  .object({
+    accountGroupId:z.string(),
+    schedule: z.number().int().positive().optional(),
+    primaryGroup: z.enum(PrimaryGroup).optional(),
+    groupName:z.string().optional()
+  })
+  .refine(
+    (data) =>
+      (data.schedule != null && data.primaryGroup == null) ||
+      (data.schedule == null && data.primaryGroup != null),
+    {
+      message: "Provide exactly one of schedule or primaryGroup",
+    }
+  );
+
+export const deleteAccountGroupSchema=z.object({
+    accountGroupId:z.string()
+});
+export const searchAccountGroupSchema=z.object({
+    search:z.string().min(1)
+})
+export const codeGenerateSchema=z.object({
+    groupName:z.string().min(1)
+})

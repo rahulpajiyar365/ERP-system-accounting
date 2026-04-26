@@ -250,6 +250,7 @@ export type AccountGroupWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   companyId_code?: Prisma.AccountGroupCompanyIdCodeCompoundUniqueInput
   companyId_groupName?: Prisma.AccountGroupCompanyIdGroupNameCompoundUniqueInput
+  id_companyId?: Prisma.AccountGroupIdCompanyIdCompoundUniqueInput
   AND?: Prisma.AccountGroupWhereInput | Prisma.AccountGroupWhereInput[]
   OR?: Prisma.AccountGroupWhereInput[]
   NOT?: Prisma.AccountGroupWhereInput | Prisma.AccountGroupWhereInput[]
@@ -260,7 +261,7 @@ export type AccountGroupWhereUniqueInput = Prisma.AtLeast<{
   companyId?: Prisma.StringFilter<"AccountGroup"> | string
   createdAt?: Prisma.DateTimeFilter<"AccountGroup"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
-}, "id" | "companyId_code" | "companyId_groupName">
+}, "id" | "companyId_code" | "companyId_groupName" | "id_companyId">
 
 export type AccountGroupOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -377,6 +378,11 @@ export type AccountGroupCompanyIdCodeCompoundUniqueInput = {
 export type AccountGroupCompanyIdGroupNameCompoundUniqueInput = {
   companyId: string
   groupName: string
+}
+
+export type AccountGroupIdCompanyIdCompoundUniqueInput = {
+  id: string
+  companyId: string
 }
 
 export type AccountGroupCountOrderByAggregateInput = {

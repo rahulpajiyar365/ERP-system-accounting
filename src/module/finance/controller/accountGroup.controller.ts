@@ -1,22 +1,237 @@
 import { Request, Response } from "express";
-import { accountGroupDto } from "../dto/accountgroup.dto";
-import { accountGroupSchmea } from "../zod/accountGroup.schema";
+import {
+  accountGroupSchmea,
+  codeGenerateSchema,
+  deleteAccountGroupSchema,
+  searchAccountGroupSchema,
+  updateAccountGroupSchema,
+} from "../zod/accountGroup.schema";
 import { createAccountGroupUsecase } from "../use-case/create-accountGroup.usecase";
-import { success } from "zod";
+import { updateAcountGroupUsecase } from "../use-case/update-accountGroup.usecase";
+import { ZodError } from "zod";
+import { Prisma } from "../../../../prisma/generated/client";
+import { delteAccountGroupUsecase } from "../use-case/delete-accountGroup.usecase";
+import { logger } from "../../../config/logger";
+import { searchAccountGroupUsecase } from "../use-case/search-accountGroup.usecase";
+import { codeGenerator } from "../use-case/codeGenerator.usecase";
 
+export const accountGroupController = {
+  async createAccountGroup(request: Request, response: Response) {
+    try {
+      const payload = accountGroupSchmea.parse(request.body);
 
-export const accountGroupController={
-    async createAccountGroup(request:Request, response:Response){
-        const payload:accountGroupDto=accountGroupSchmea.parse(request.body);
-        const companyId:string=request!.auth!.companyId
-        console.warn(companyId +"\n")
-        const result = await createAccountGroupUsecase({
-              ...payload,
-              request,
-            },
-        companyId);
+      if (!request.auth?.companyId) {
+        return response.status(401).json({ success: false });
+      }
 
-         response.status(200).json({success:true});
+      const result = await createAccountGroupUsecase(
+        { ...payload, request },
+        request.auth.companyId,
+      );
 
+      return response.status(201).json({
+        success: true,
+        data: result,
+      });
+    } catch (e: any) {
+      // validation error
+      if (e.name === "ZodError") {
+        return response.status(400).json({
+          success: false,
+          errors: e.errors,
+        });
+      }
+
+      // prisma examples
+      if (e.code === "P2002") {
+        return response.status(409).json({
+          success: false,
+          message: "Duplicate entry",
+        });
+      }
+
+      return response.status(500).json({
+        success: false,
+      });
     }
-}
+  },
+  async updateAccountGroup(request: Request, response: Response) {
+    try {
+      const payload = updateAccountGroupSchema.parse(request.body);
+
+      if (!request.auth?.companyId) {
+        return response.status(401).json({ success: false });
+      }
+
+      const result = await updateAcountGroupUsecase(
+        { ...payload, request },
+        request.auth.companyId,
+      );
+
+      return response.status(200).json({
+        success: true,
+        data: result,
+      });
+    } catch (e: unknown) {
+      if (e instanceof ZodError) {
+        return response.status(400).json({
+          success: false,
+          errors: e.issues,
+        });
+      }
+
+      if (e instanceof Prisma.PrismaClientKnownRequestError) {
+        if (e.code === "P2002") {
+          return response.status(409).json({
+            success: false,
+            message: "Duplicate entry",
+          });
+        }
+
+        if (e.code === "P2025") {
+          return response.status(404).json({
+            success: false,
+            message: "Record not found",
+          });
+        }
+
+        if (e.code === "P2003") {
+          return response.status(409).json({
+            success: false,
+            message: "Invalid reference",
+          });
+        }
+      }
+
+      return response.status(500).json({
+        success: false,
+        message: "Internal server error",
+      });
+    }
+  },
+
+  async deleteAccountGroup(request: Request, response: Response) {
+    try {
+      const payload = deleteAccountGroupSchema.parse(request.body);
+      if (!request.auth?.companyId) {
+        return response.status(401).json({ success: false });
+      }
+
+      const result = await delteAccountGroupUsecase(
+        { ...payload, request },
+        request.auth.companyId,
+      );
+
+      return response.status(200).json({
+        success: true,
+        data: result,
+      });
+    } catch (e: unknown) {
+      if (e instanceof ZodError) {
+        return response.status(400).json({
+          success: false,
+          errors: e.issues,
+        });
+      }
+
+      if (e instanceof Prisma.PrismaClientKnownRequestError) {
+        switch (e.code) {
+          case "P2025": // Record not found
+            return response.status(404).json({
+              success: false,
+              message: "Account group not found",
+            });
+
+          case "P2003": // FK constraint
+            return response.status(409).json({
+              success: false,
+              message: "Cannot delete: account group is in use",
+            });
+
+          default:
+            return response.status(400).json({
+              success: false,
+              message: "Database error",
+              code: e.code,
+            });
+        }
+      }
+
+      logger.error(e); // don't skip this
+
+      return response.status(500).json({
+        success: false,
+        message: "Internal server error",
+      });
+    }
+  },
+
+  async searchAccountGroup(request: Request, response: Response) {
+    try {
+      const search = searchAccountGroupSchema.parse(request.body);
+
+      if (!request.auth?.companyId) {
+        return response.status(401).json({ success: false });
+      }
+
+      const result = await searchAccountGroupUsecase(
+        { ...search, request },
+        request.auth.companyId,
+      );
+
+      return response.status(200).json({
+        success: true,
+        data: result,
+      });
+    } catch (e: unknown) {
+      if (e instanceof ZodError) {
+        return response.status(400).json({
+          success: false,
+          errors: e.issues,
+        });
+      }
+
+      if (e instanceof Prisma.PrismaClientKnownRequestError) {
+        switch (e.code) {
+          case "P2025": // Record not found
+            return response.status(404).json({
+              success: false,
+              message: "Account group not found",
+            });
+
+          case "P2003": // FK constraint
+            return response.status(409).json({
+              success: false,
+              message: "Cannot delete: account group is in use",
+            });
+
+          default:
+            return response.status(400).json({
+              success: false,
+              message: "Database error",
+              code: e.code,
+            });
+        }
+      }
+
+      logger.error(e); // don't skip this
+
+      return response.status(500).json({
+        success: false,
+        message: "Internal server error",
+      });
+    }
+  },
+  async codeGenerate(request: Request, response: Response) {
+    const {groupName}  = codeGenerateSchema.parse(request.body);
+    if (!request.auth?.companyId) {
+      return response.status(401).json({ success: false });
+    }
+    const code= await codeGenerator(groupName)
+    console.log(code)
+      return response.status(200).json({
+        success: true,
+        code,
+      });
+  },
+};

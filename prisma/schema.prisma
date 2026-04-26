@@ -81,9 +81,11 @@ model AccountGroup {
 
   @@unique([companyId, code])
   @@unique([companyId, groupName])
+  @@unique([id, companyId])
 
   @@index([companyId])
   @@index([groupName])
+  
 }
 
 enum PrimaryGroup {
