@@ -37,3 +37,8 @@ export type User = Prisma.UserModel
  * 
  */
 export type Session = Prisma.SessionModel
+/**
+ * Model AccountGroup
+ * 
+ */
+export type AccountGroup = Prisma.AccountGroupModel

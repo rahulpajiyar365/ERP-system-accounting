@@ -20,8 +20,18 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
+}
+
+export type UserAvgAggregateOutputType = {
+  failedLoginAttempts: number | null
+}
+
+export type UserSumAggregateOutputType = {
+  failedLoginAttempts: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -33,6 +43,8 @@ export type UserMinAggregateOutputType = {
   mustChangePassword: boolean | null
   companyId: string | null
   createdAt: Date | null
+  failedLoginAttempts: number | null
+  lockedUntil: Date | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -44,6 +56,8 @@ export type UserMaxAggregateOutputType = {
   mustChangePassword: boolean | null
   companyId: string | null
   createdAt: Date | null
+  failedLoginAttempts: number | null
+  lockedUntil: Date | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -55,9 +69,19 @@ export type UserCountAggregateOutputType = {
   mustChangePassword: number
   companyId: number
   createdAt: number
+  failedLoginAttempts: number
+  lockedUntil: number
   _all: number
 }
 
+
+export type UserAvgAggregateInputType = {
+  failedLoginAttempts?: true
+}
+
+export type UserSumAggregateInputType = {
+  failedLoginAttempts?: true
+}
 
 export type UserMinAggregateInputType = {
   id?: true
@@ -68,6 +92,8 @@ export type UserMinAggregateInputType = {
   mustChangePassword?: true
   companyId?: true
   createdAt?: true
+  failedLoginAttempts?: true
+  lockedUntil?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -79,6 +105,8 @@ export type UserMaxAggregateInputType = {
   mustChangePassword?: true
   companyId?: true
   createdAt?: true
+  failedLoginAttempts?: true
+  lockedUntil?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -90,6 +118,8 @@ export type UserCountAggregateInputType = {
   mustChangePassword?: true
   companyId?: true
   createdAt?: true
+  failedLoginAttempts?: true
+  lockedUntil?: true
   _all?: true
 }
 
@@ -131,6 +161,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -161,6 +203,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
@@ -174,7 +218,11 @@ export type UserGroupByOutputType = {
   mustChangePassword: boolean
   companyId: string
   createdAt: Date
+  failedLoginAttempts: number
+  lockedUntil: Date | null
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -206,6 +254,8 @@ export type UserWhereInput = {
   mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
   companyId?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  failedLoginAttempts?: Prisma.IntFilter<"User"> | number
+  lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   session?: Prisma.XOR<Prisma.SessionNullableScalarRelationFilter, Prisma.SessionWhereInput> | null
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
 }
@@ -219,6 +269,8 @@ export type UserOrderByWithRelationInput = {
   mustChangePassword?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  failedLoginAttempts?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   session?: Prisma.SessionOrderByWithRelationInput
   company?: Prisma.CompanyOrderByWithRelationInput
 }
@@ -235,6 +287,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
   companyId?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  failedLoginAttempts?: Prisma.IntFilter<"User"> | number
+  lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   session?: Prisma.XOR<Prisma.SessionNullableScalarRelationFilter, Prisma.SessionWhereInput> | null
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
 }, "id" | "username">
@@ -248,9 +302,13 @@ export type UserOrderByWithAggregationInput = {
   mustChangePassword?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  failedLoginAttempts?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -265,16 +323,20 @@ export type UserScalarWhereWithAggregatesInput = {
   mustChangePassword?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   companyId?: Prisma.StringWithAggregatesFilter<"User"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
+  failedLoginAttempts?: Prisma.IntWithAggregatesFilter<"User"> | number
+  lockedUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
 }
 
 export type UserCreateInput = {
   id?: string
   username: string
   passwordHash: string
-  role: $Enums.Role
+  role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
   createdAt?: Date | string
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   session?: Prisma.SessionCreateNestedOneWithoutUserInput
   company: Prisma.CompanyCreateNestedOneWithoutUsersInput
 }
@@ -283,11 +345,13 @@ export type UserUncheckedCreateInput = {
   id?: string
   username: string
   passwordHash: string
-  role: $Enums.Role
+  role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
   companyId: string
   createdAt?: Date | string
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   session?: Prisma.SessionUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -299,6 +363,8 @@ export type UserUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   session?: Prisma.SessionUpdateOneWithoutUserNestedInput
   company?: Prisma.CompanyUpdateOneRequiredWithoutUsersNestedInput
 }
@@ -312,6 +378,8 @@ export type UserUncheckedUpdateInput = {
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   session?: Prisma.SessionUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -319,11 +387,13 @@ export type UserCreateManyInput = {
   id?: string
   username: string
   passwordHash: string
-  role: $Enums.Role
+  role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
   companyId: string
   createdAt?: Date | string
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -334,6 +404,8 @@ export type UserUpdateManyMutationInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -345,6 +417,8 @@ export type UserUncheckedUpdateManyInput = {
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserListRelationFilter = {
@@ -366,6 +440,12 @@ export type UserCountOrderByAggregateInput = {
   mustChangePassword?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  failedLoginAttempts?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrder
+}
+
+export type UserAvgOrderByAggregateInput = {
+  failedLoginAttempts?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -377,6 +457,8 @@ export type UserMaxOrderByAggregateInput = {
   mustChangePassword?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  failedLoginAttempts?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -388,6 +470,12 @@ export type UserMinOrderByAggregateInput = {
   mustChangePassword?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  failedLoginAttempts?: Prisma.SortOrder
+  lockedUntil?: Prisma.SortOrder
+}
+
+export type UserSumOrderByAggregateInput = {
+  failedLoginAttempts?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -441,6 +529,18 @@ export type EnumRoleFieldUpdateOperationsInput = {
   set?: $Enums.Role
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type UserCreateNestedOneWithoutSessionInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutSessionInput, Prisma.UserUncheckedCreateWithoutSessionInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionInput
@@ -459,10 +559,12 @@ export type UserCreateWithoutCompanyInput = {
   id?: string
   username: string
   passwordHash: string
-  role: $Enums.Role
+  role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
   createdAt?: Date | string
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   session?: Prisma.SessionCreateNestedOneWithoutUserInput
 }
 
@@ -470,10 +572,12 @@ export type UserUncheckedCreateWithoutCompanyInput = {
   id?: string
   username: string
   passwordHash: string
-  role: $Enums.Role
+  role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
   createdAt?: Date | string
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   session?: Prisma.SessionUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -515,16 +619,20 @@ export type UserScalarWhereInput = {
   mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
   companyId?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  failedLoginAttempts?: Prisma.IntFilter<"User"> | number
+  lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
 }
 
 export type UserCreateWithoutSessionInput = {
   id?: string
   username: string
   passwordHash: string
-  role: $Enums.Role
+  role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
   createdAt?: Date | string
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
   company: Prisma.CompanyCreateNestedOneWithoutUsersInput
 }
 
@@ -532,11 +640,13 @@ export type UserUncheckedCreateWithoutSessionInput = {
   id?: string
   username: string
   passwordHash: string
-  role: $Enums.Role
+  role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
   companyId: string
   createdAt?: Date | string
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
 }
 
 export type UserCreateOrConnectWithoutSessionInput = {
@@ -563,6 +673,8 @@ export type UserUpdateWithoutSessionInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   company?: Prisma.CompanyUpdateOneRequiredWithoutUsersNestedInput
 }
 
@@ -575,16 +687,20 @@ export type UserUncheckedUpdateWithoutSessionInput = {
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserCreateManyCompanyInput = {
   id?: string
   username: string
   passwordHash: string
-  role: $Enums.Role
+  role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
   createdAt?: Date | string
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
 }
 
 export type UserUpdateWithoutCompanyInput = {
@@ -595,6 +711,8 @@ export type UserUpdateWithoutCompanyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   session?: Prisma.SessionUpdateOneWithoutUserNestedInput
 }
 
@@ -606,6 +724,8 @@ export type UserUncheckedUpdateWithoutCompanyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   session?: Prisma.SessionUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -617,6 +737,8 @@ export type UserUncheckedUpdateManyWithoutCompanyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -630,6 +752,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   mustChangePassword?: boolean
   companyId?: boolean
   createdAt?: boolean
+  failedLoginAttempts?: boolean
+  lockedUntil?: boolean
   session?: boolean | Prisma.User$sessionArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -643,6 +767,8 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   mustChangePassword?: boolean
   companyId?: boolean
   createdAt?: boolean
+  failedLoginAttempts?: boolean
+  lockedUntil?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -655,6 +781,8 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   mustChangePassword?: boolean
   companyId?: boolean
   createdAt?: boolean
+  failedLoginAttempts?: boolean
+  lockedUntil?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -667,9 +795,11 @@ export type UserSelectScalar = {
   mustChangePassword?: boolean
   companyId?: boolean
   createdAt?: boolean
+  failedLoginAttempts?: boolean
+  lockedUntil?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "passwordHash" | "role" | "isActive" | "mustChangePassword" | "companyId" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "passwordHash" | "role" | "isActive" | "mustChangePassword" | "companyId" | "createdAt" | "failedLoginAttempts" | "lockedUntil", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   session?: boolean | Prisma.User$sessionArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -696,6 +826,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     mustChangePassword: boolean
     companyId: string
     createdAt: Date
+    failedLoginAttempts: number
+    lockedUntil: Date | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1129,6 +1261,8 @@ export interface UserFieldRefs {
   readonly mustChangePassword: Prisma.FieldRef<"User", 'Boolean'>
   readonly companyId: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly failedLoginAttempts: Prisma.FieldRef<"User", 'Int'>
+  readonly lockedUntil: Prisma.FieldRef<"User", 'DateTime'>
 }
     
 

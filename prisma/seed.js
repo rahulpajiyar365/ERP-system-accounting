@@ -1,9 +1,9 @@
-require("dotenv/config");
-
-const argon2 = require("argon2");
-const { PrismaClient, Role } = require("@prisma/client");
+import "dotenv/config";
+import { hash } from "argon2";
+import { PrismaClient,Role } from "./generated/client.js";
 
 const prisma = new PrismaClient();
+
 
 async function main() {
   const companyName = process.env.SEED_COMPANY_NAME || "Himalaya Neo Tech";
@@ -39,7 +39,7 @@ async function main() {
     },
   });
 
-  const passwordHash = await argon2.hash(password);
+  const passwordHash = await hash(password);
 
   await prisma.user.upsert({
     where: { username },

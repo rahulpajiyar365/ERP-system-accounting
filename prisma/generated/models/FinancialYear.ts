@@ -29,6 +29,8 @@ export type FinancialYearMinAggregateOutputType = {
   companyId: string | null
   startDate: Date | null
   endDate: Date | null
+  startDateBs: string | null
+  endDateBs: string | null
   isActive: boolean | null
   createdAt: Date | null
 }
@@ -38,6 +40,8 @@ export type FinancialYearMaxAggregateOutputType = {
   companyId: string | null
   startDate: Date | null
   endDate: Date | null
+  startDateBs: string | null
+  endDateBs: string | null
   isActive: boolean | null
   createdAt: Date | null
 }
@@ -47,6 +51,8 @@ export type FinancialYearCountAggregateOutputType = {
   companyId: number
   startDate: number
   endDate: number
+  startDateBs: number
+  endDateBs: number
   isActive: number
   createdAt: number
   _all: number
@@ -58,6 +64,8 @@ export type FinancialYearMinAggregateInputType = {
   companyId?: true
   startDate?: true
   endDate?: true
+  startDateBs?: true
+  endDateBs?: true
   isActive?: true
   createdAt?: true
 }
@@ -67,6 +75,8 @@ export type FinancialYearMaxAggregateInputType = {
   companyId?: true
   startDate?: true
   endDate?: true
+  startDateBs?: true
+  endDateBs?: true
   isActive?: true
   createdAt?: true
 }
@@ -76,6 +86,8 @@ export type FinancialYearCountAggregateInputType = {
   companyId?: true
   startDate?: true
   endDate?: true
+  startDateBs?: true
+  endDateBs?: true
   isActive?: true
   createdAt?: true
   _all?: true
@@ -158,6 +170,8 @@ export type FinancialYearGroupByOutputType = {
   companyId: string
   startDate: Date
   endDate: Date
+  startDateBs: string
+  endDateBs: string
   isActive: boolean
   createdAt: Date
   _count: FinancialYearCountAggregateOutputType | null
@@ -188,6 +202,8 @@ export type FinancialYearWhereInput = {
   companyId?: Prisma.StringFilter<"FinancialYear"> | string
   startDate?: Prisma.DateTimeFilter<"FinancialYear"> | Date | string
   endDate?: Prisma.DateTimeFilter<"FinancialYear"> | Date | string
+  startDateBs?: Prisma.StringFilter<"FinancialYear"> | string
+  endDateBs?: Prisma.StringFilter<"FinancialYear"> | string
   isActive?: Prisma.BoolFilter<"FinancialYear"> | boolean
   createdAt?: Prisma.DateTimeFilter<"FinancialYear"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -198,6 +214,8 @@ export type FinancialYearOrderByWithRelationInput = {
   companyId?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
+  startDateBs?: Prisma.SortOrder
+  endDateBs?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   company?: Prisma.CompanyOrderByWithRelationInput
@@ -211,6 +229,8 @@ export type FinancialYearWhereUniqueInput = Prisma.AtLeast<{
   companyId?: Prisma.StringFilter<"FinancialYear"> | string
   startDate?: Prisma.DateTimeFilter<"FinancialYear"> | Date | string
   endDate?: Prisma.DateTimeFilter<"FinancialYear"> | Date | string
+  startDateBs?: Prisma.StringFilter<"FinancialYear"> | string
+  endDateBs?: Prisma.StringFilter<"FinancialYear"> | string
   isActive?: Prisma.BoolFilter<"FinancialYear"> | boolean
   createdAt?: Prisma.DateTimeFilter<"FinancialYear"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -221,6 +241,8 @@ export type FinancialYearOrderByWithAggregationInput = {
   companyId?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
+  startDateBs?: Prisma.SortOrder
+  endDateBs?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.FinancialYearCountOrderByAggregateInput
@@ -236,6 +258,8 @@ export type FinancialYearScalarWhereWithAggregatesInput = {
   companyId?: Prisma.StringWithAggregatesFilter<"FinancialYear"> | string
   startDate?: Prisma.DateTimeWithAggregatesFilter<"FinancialYear"> | Date | string
   endDate?: Prisma.DateTimeWithAggregatesFilter<"FinancialYear"> | Date | string
+  startDateBs?: Prisma.StringWithAggregatesFilter<"FinancialYear"> | string
+  endDateBs?: Prisma.StringWithAggregatesFilter<"FinancialYear"> | string
   isActive?: Prisma.BoolWithAggregatesFilter<"FinancialYear"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"FinancialYear"> | Date | string
 }
@@ -244,6 +268,8 @@ export type FinancialYearCreateInput = {
   id?: string
   startDate: Date | string
   endDate: Date | string
+  startDateBs?: string
+  endDateBs?: string
   isActive?: boolean
   createdAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutFinancialYearsInput
@@ -254,6 +280,8 @@ export type FinancialYearUncheckedCreateInput = {
   companyId: string
   startDate: Date | string
   endDate: Date | string
+  startDateBs?: string
+  endDateBs?: string
   isActive?: boolean
   createdAt?: Date | string
 }
@@ -262,6 +290,8 @@ export type FinancialYearUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDateBs?: Prisma.StringFieldUpdateOperationsInput | string
+  endDateBs?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutFinancialYearsNestedInput
@@ -272,6 +302,8 @@ export type FinancialYearUncheckedUpdateInput = {
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDateBs?: Prisma.StringFieldUpdateOperationsInput | string
+  endDateBs?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -281,6 +313,8 @@ export type FinancialYearCreateManyInput = {
   companyId: string
   startDate: Date | string
   endDate: Date | string
+  startDateBs?: string
+  endDateBs?: string
   isActive?: boolean
   createdAt?: Date | string
 }
@@ -289,6 +323,8 @@ export type FinancialYearUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDateBs?: Prisma.StringFieldUpdateOperationsInput | string
+  endDateBs?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -298,6 +334,8 @@ export type FinancialYearUncheckedUpdateManyInput = {
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDateBs?: Prisma.StringFieldUpdateOperationsInput | string
+  endDateBs?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -317,6 +355,8 @@ export type FinancialYearCountOrderByAggregateInput = {
   companyId?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
+  startDateBs?: Prisma.SortOrder
+  endDateBs?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -326,6 +366,8 @@ export type FinancialYearMaxOrderByAggregateInput = {
   companyId?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
+  startDateBs?: Prisma.SortOrder
+  endDateBs?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -335,6 +377,8 @@ export type FinancialYearMinOrderByAggregateInput = {
   companyId?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
+  startDateBs?: Prisma.SortOrder
+  endDateBs?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -385,6 +429,8 @@ export type FinancialYearCreateWithoutCompanyInput = {
   id?: string
   startDate: Date | string
   endDate: Date | string
+  startDateBs?: string
+  endDateBs?: string
   isActive?: boolean
   createdAt?: Date | string
 }
@@ -393,6 +439,8 @@ export type FinancialYearUncheckedCreateWithoutCompanyInput = {
   id?: string
   startDate: Date | string
   endDate: Date | string
+  startDateBs?: string
+  endDateBs?: string
   isActive?: boolean
   createdAt?: Date | string
 }
@@ -431,6 +479,8 @@ export type FinancialYearScalarWhereInput = {
   companyId?: Prisma.StringFilter<"FinancialYear"> | string
   startDate?: Prisma.DateTimeFilter<"FinancialYear"> | Date | string
   endDate?: Prisma.DateTimeFilter<"FinancialYear"> | Date | string
+  startDateBs?: Prisma.StringFilter<"FinancialYear"> | string
+  endDateBs?: Prisma.StringFilter<"FinancialYear"> | string
   isActive?: Prisma.BoolFilter<"FinancialYear"> | boolean
   createdAt?: Prisma.DateTimeFilter<"FinancialYear"> | Date | string
 }
@@ -439,6 +489,8 @@ export type FinancialYearCreateManyCompanyInput = {
   id?: string
   startDate: Date | string
   endDate: Date | string
+  startDateBs?: string
+  endDateBs?: string
   isActive?: boolean
   createdAt?: Date | string
 }
@@ -447,6 +499,8 @@ export type FinancialYearUpdateWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDateBs?: Prisma.StringFieldUpdateOperationsInput | string
+  endDateBs?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -455,6 +509,8 @@ export type FinancialYearUncheckedUpdateWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDateBs?: Prisma.StringFieldUpdateOperationsInput | string
+  endDateBs?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -463,6 +519,8 @@ export type FinancialYearUncheckedUpdateManyWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startDateBs?: Prisma.StringFieldUpdateOperationsInput | string
+  endDateBs?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -474,6 +532,8 @@ export type FinancialYearSelect<ExtArgs extends runtime.Types.Extensions.Interna
   companyId?: boolean
   startDate?: boolean
   endDate?: boolean
+  startDateBs?: boolean
+  endDateBs?: boolean
   isActive?: boolean
   createdAt?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -484,6 +544,8 @@ export type FinancialYearSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   companyId?: boolean
   startDate?: boolean
   endDate?: boolean
+  startDateBs?: boolean
+  endDateBs?: boolean
   isActive?: boolean
   createdAt?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -494,6 +556,8 @@ export type FinancialYearSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   companyId?: boolean
   startDate?: boolean
   endDate?: boolean
+  startDateBs?: boolean
+  endDateBs?: boolean
   isActive?: boolean
   createdAt?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -504,11 +568,13 @@ export type FinancialYearSelectScalar = {
   companyId?: boolean
   startDate?: boolean
   endDate?: boolean
+  startDateBs?: boolean
+  endDateBs?: boolean
   isActive?: boolean
   createdAt?: boolean
 }
 
-export type FinancialYearOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "startDate" | "endDate" | "isActive" | "createdAt", ExtArgs["result"]["financialYear"]>
+export type FinancialYearOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "startDate" | "endDate" | "startDateBs" | "endDateBs" | "isActive" | "createdAt", ExtArgs["result"]["financialYear"]>
 export type FinancialYearInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
 }
@@ -529,6 +595,8 @@ export type $FinancialYearPayload<ExtArgs extends runtime.Types.Extensions.Inter
     companyId: string
     startDate: Date
     endDate: Date
+    startDateBs: string
+    endDateBs: string
     isActive: boolean
     createdAt: Date
   }, ExtArgs["result"]["financialYear"]>
@@ -959,6 +1027,8 @@ export interface FinancialYearFieldRefs {
   readonly companyId: Prisma.FieldRef<"FinancialYear", 'String'>
   readonly startDate: Prisma.FieldRef<"FinancialYear", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"FinancialYear", 'DateTime'>
+  readonly startDateBs: Prisma.FieldRef<"FinancialYear", 'String'>
+  readonly endDateBs: Prisma.FieldRef<"FinancialYear", 'String'>
   readonly isActive: Prisma.FieldRef<"FinancialYear", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"FinancialYear", 'DateTime'>
 }

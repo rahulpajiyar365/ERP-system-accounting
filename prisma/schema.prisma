@@ -14,6 +14,7 @@ model Company {
   createdAt      DateTime        @default(now()) @db.Timestamptz(6)
   financialYears FinancialYear[]
   users          User[]
+  accountGroups  AccountGroup[]
 }
 
 model FinancialYear {
@@ -21,6 +22,8 @@ model FinancialYear {
   companyId String
   startDate DateTime @db.Timestamptz(6)
   endDate   DateTime @db.Timestamptz(6)
+  startDateBs String  @default("")
+  endDateBs  String   @default("")
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now()) @db.Timestamptz(6)
   company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
@@ -64,3 +67,29 @@ enum Role {
 }
 
 
+model AccountGroup {
+  id            String        @id @default(uuid())
+  groupName     String
+  code          String
+  schedule      Int
+  primaryGroup  PrimaryGroup
+
+  companyId     String
+  company       Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  createdAt     DateTime      @default(now()) @db.Timestamptz(6)
+
+  @@unique([companyId, code])
+  @@unique([companyId, groupName])
+
+  @@index([companyId])
+  @@index([groupName])
+}
+
+enum PrimaryGroup {
+  ASSETS
+  LIABILITIES
+  INCOME
+  EXPENDITURE
+  EQUITY
+}

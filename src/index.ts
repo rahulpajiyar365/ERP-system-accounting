@@ -17,6 +17,7 @@ import { passwordStateMiddleware } from "./module/auth/middleware/password-state
 import { authRouter } from "./module/auth/routes/auth.routes";
 import { protectedRouter } from "./module/auth/routes/protected.routes";
 import crypto from "crypto";
+import { accountRouter } from "./module/finance/routes/account.routes";
 
 const app = express();
 
@@ -108,7 +109,7 @@ app.use(
   protectedRateLimiter,
   protectedRouter,
 );
-
+app.use("/api/account/", accountRouter);
 app.use(notFoundMiddleware);
 app.use(errorHandler);
 

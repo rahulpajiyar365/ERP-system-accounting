@@ -54,7 +54,8 @@ export const ModelName = {
   Company: 'Company',
   FinancialYear: 'FinancialYear',
   User: 'User',
-  Session: 'Session'
+  Session: 'Session',
+  AccountGroup: 'AccountGroup'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -88,6 +89,8 @@ export const FinancialYearScalarFieldEnum = {
   companyId: 'companyId',
   startDate: 'startDate',
   endDate: 'endDate',
+  startDateBs: 'startDateBs',
+  endDateBs: 'endDateBs',
   isActive: 'isActive',
   createdAt: 'createdAt'
 } as const
@@ -103,7 +106,9 @@ export const UserScalarFieldEnum = {
   isActive: 'isActive',
   mustChangePassword: 'mustChangePassword',
   companyId: 'companyId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  failedLoginAttempts: 'failedLoginAttempts',
+  lockedUntil: 'lockedUntil'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -121,6 +126,19 @@ export const SessionScalarFieldEnum = {
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const AccountGroupScalarFieldEnum = {
+  id: 'id',
+  groupName: 'groupName',
+  code: 'code',
+  schedule: 'schedule',
+  primaryGroup: 'primaryGroup',
+  companyId: 'companyId',
+  createdAt: 'createdAt'
+} as const
+
+export type AccountGroupScalarFieldEnum = (typeof AccountGroupScalarFieldEnum)[keyof typeof AccountGroupScalarFieldEnum]
 
 
 export const SortOrder = {

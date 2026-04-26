@@ -1,0 +1,12 @@
+import { Router } from "express";
+
+import { authMiddleware } from "../../../middleware/auth.middleware";
+import {requireRole} from "../../../middleware/require-role.middleware"
+import { Role } from "../../../../prisma/generated/enums";
+
+import { accountGroupController } from "../controller/accountGroup.controller";
+
+export const accountRouter = Router();
+
+
+accountRouter.post("/account-group",authMiddleware, requireRole(Role.ADMIN, Role.MASTER), accountGroupController.createAccountGroup);

@@ -1,7 +1,7 @@
 import "dotenv/config";
 
 import argon2 from "argon2";
-import {PrismaClient , Role} from "../prisma/generated/client"
+import {PrismaClient , Role} from "../prisma/generated/client.ts"
 import { PrismaPg } from "@prisma/adapter-pg";
 
 const connectionString = process.env.DATABASE_URL!;

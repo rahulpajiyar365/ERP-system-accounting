@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.7.0
- * Query Engine version: 75cbdc1eb7150937890ad5465d861175c6624711
+ * Prisma Client JS version: 7.8.0
+ * Query Engine version: 3c6e192761c0362d496ed980de936e2f3cebcd3a
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.7.0",
-  engine: "75cbdc1eb7150937890ad5465d861175c6624711"
+  client: "7.8.0",
+  engine: "3c6e192761c0362d496ed980de936e2f3cebcd3a"
 }
 
 /**
@@ -387,7 +387,8 @@ export const ModelName = {
   Company: 'Company',
   FinancialYear: 'FinancialYear',
   User: 'User',
-  Session: 'Session'
+  Session: 'Session',
+  AccountGroup: 'AccountGroup'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -403,7 +404,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "company" | "financialYear" | "user" | "session"
+    modelProps: "company" | "financialYear" | "user" | "session" | "accountGroup"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -703,6 +704,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AccountGroup: {
+      payload: Prisma.$AccountGroupPayload<ExtArgs>
+      fields: Prisma.AccountGroupFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AccountGroupFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AccountGroupFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupPayload>
+        }
+        findFirst: {
+          args: Prisma.AccountGroupFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AccountGroupFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupPayload>
+        }
+        findMany: {
+          args: Prisma.AccountGroupFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupPayload>[]
+        }
+        create: {
+          args: Prisma.AccountGroupCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupPayload>
+        }
+        createMany: {
+          args: Prisma.AccountGroupCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AccountGroupCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupPayload>[]
+        }
+        delete: {
+          args: Prisma.AccountGroupDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupPayload>
+        }
+        update: {
+          args: Prisma.AccountGroupUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupPayload>
+        }
+        deleteMany: {
+          args: Prisma.AccountGroupDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AccountGroupUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AccountGroupUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupPayload>[]
+        }
+        upsert: {
+          args: Prisma.AccountGroupUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupPayload>
+        }
+        aggregate: {
+          args: Prisma.AccountGroupAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAccountGroup>
+        }
+        groupBy: {
+          args: Prisma.AccountGroupGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountGroupGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AccountGroupCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountGroupCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -757,6 +832,8 @@ export const FinancialYearScalarFieldEnum = {
   companyId: 'companyId',
   startDate: 'startDate',
   endDate: 'endDate',
+  startDateBs: 'startDateBs',
+  endDateBs: 'endDateBs',
   isActive: 'isActive',
   createdAt: 'createdAt'
 } as const
@@ -772,7 +849,9 @@ export const UserScalarFieldEnum = {
   isActive: 'isActive',
   mustChangePassword: 'mustChangePassword',
   companyId: 'companyId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  failedLoginAttempts: 'failedLoginAttempts',
+  lockedUntil: 'lockedUntil'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -790,6 +869,19 @@ export const SessionScalarFieldEnum = {
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const AccountGroupScalarFieldEnum = {
+  id: 'id',
+  groupName: 'groupName',
+  code: 'code',
+  schedule: 'schedule',
+  primaryGroup: 'primaryGroup',
+  companyId: 'companyId',
+  createdAt: 'createdAt'
+} as const
+
+export type AccountGroupScalarFieldEnum = (typeof AccountGroupScalarFieldEnum)[keyof typeof AccountGroupScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -882,6 +974,34 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PrimaryGroup'
+ */
+export type EnumPrimaryGroupFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PrimaryGroup'>
+    
+
+
+/**
+ * Reference to a field of type 'PrimaryGroup[]'
+ */
+export type ListEnumPrimaryGroupFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PrimaryGroup[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 /**
@@ -977,12 +1097,28 @@ export type PrismaClientOptions = ({
    * ```
    */
   comments?: runtime.SqlCommenterPlugin[]
+  /**
+   * Optional maximum size for the query plan cache. If not provided, a default size will be used.
+   * A value of `0` can be used to disable the cache entirely. A higher cache size can improve
+   * performance for applications that execute a large number of unique queries, while a smaller
+   * cache size can reduce memory usage.
+   * 
+   * @example
+   * ```
+   * const prisma = new PrismaClient({
+   *   adapter,
+   *   queryPlanCacheMaxSize: 100,
+   * })
+   * ```
+   */
+  queryPlanCacheMaxSize?: number
 }
 export type GlobalOmitConfig = {
   company?: Prisma.CompanyOmit
   financialYear?: Prisma.FinancialYearOmit
   user?: Prisma.UserOmit
   session?: Prisma.SessionOmit
+  accountGroup?: Prisma.AccountGroupOmit
 }
 
 /* Types for Logging */

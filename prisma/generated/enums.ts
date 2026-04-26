@@ -16,3 +16,14 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const PrimaryGroup = {
+  ASSETS: 'ASSETS',
+  LIABILITIES: 'LIABILITIES',
+  INCOME: 'INCOME',
+  EXPENDITURE: 'EXPENDITURE',
+  EQUITY: 'EQUITY'
+} as const
+
+export type PrimaryGroup = (typeof PrimaryGroup)[keyof typeof PrimaryGroup]
