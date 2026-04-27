@@ -3,6 +3,7 @@ import {
   accountGroupSchmea,
   codeGenerateSchema,
   deleteAccountGroupSchema,
+  getAccountGroupAllDataInThatCompanySchmea,
   searchAccountGroupSchema,
   updateAccountGroupSchema,
 } from "../zod/accountGroup.schema";
@@ -14,6 +15,7 @@ import { delteAccountGroupUsecase } from "../use-case/delete-accountGroup.usecas
 import { logger } from "../../../config/logger";
 import { searchAccountGroupUsecase } from "../use-case/search-accountGroup.usecase";
 import { codeGenerator } from "../use-case/codeGenerator.usecase";
+import { getAccountGroupAllDataInThatCompanyUseCase } from "../use-case/get-accountGroup.usecase";
 
 export const accountGroupController = {
   async createAccountGroup(request: Request, response: Response) {
@@ -35,14 +37,14 @@ export const accountGroupController = {
       });
     } catch (e: any) {
       // validation error
-      logger.warn("zod----------\n"+e);
+      logger.warn("zod----------\n" + e);
       if (e.name === "ZodError") {
         return response.status(400).json({
           success: false,
           errors: e.errors,
         });
       }
-      logger.warn("primsa----------\n"+e);
+      logger.warn("primsa----------\n" + e);
 
       // prisma examples
       if (e.code === "P2002") {
@@ -51,10 +53,76 @@ export const accountGroupController = {
           message: "Duplicate entry",
         });
       }
-            logger.warn("rest----------\n"+e);
+      logger.warn("rest----------\n" + e);
 
       return response.status(500).json({
         success: false,
+      });
+    }
+  },
+  async getAccountGroupAllDataInThatCompany(
+    request: Request,
+    response: Response,
+  ) {
+    try {
+      const payload = getAccountGroupAllDataInThatCompanySchmea.parse(
+        request.body,
+      );
+      const data: any = {};
+
+      if (!request.auth?.companyId) {
+        return response.status(401).json({ success: false });
+      }
+      if (!payload.page) {
+        data.page = 1;
+      }
+      if (!payload.limit) {
+        data.limit = 20;
+      }
+
+      const result = await getAccountGroupAllDataInThatCompanyUseCase(
+        data,
+        request.auth.companyId,
+      );
+
+      return response.status(200).json({
+        success: true,
+        data: result,
+      });
+    } catch (e: unknown) {
+      if (e instanceof ZodError) {
+        return response.status(400).json({
+          success: false,
+          errors: e.issues,
+        });
+      }
+
+      if (e instanceof Prisma.PrismaClientKnownRequestError) {
+        if (e.code === "P2002") {
+          return response.status(409).json({
+            success: false,
+            message: "Duplicate entry",
+          });
+        }
+
+        if (e.code === "P2025") {
+          return response.status(404).json({
+            success: false,
+            message: "Record not found",
+          });
+        }
+
+        if (e.code === "P2003") {
+          return response.status(409).json({
+            success: false,
+            message: "Invalid reference",
+          });
+        }
+      }
+
+      return response.status(500).json({
+        success: false,
+        message: "Internal server error",
       });
     }
   },
@@ -226,15 +294,15 @@ export const accountGroupController = {
     }
   },
   async codeGenerate(request: Request, response: Response) {
-    const {groupName}  = codeGenerateSchema.parse(request.body);
+    const { groupName } = codeGenerateSchema.parse(request.body);
     if (!request.auth?.companyId) {
       return response.status(401).json({ success: false });
     }
-    const code= await codeGenerator(groupName)
-    console.log(code)
-      return response.status(200).json({
-        success: true,
-        code,
-      });
+    const code = await codeGenerator(groupName);
+    console.log(code);
+    return response.status(200).json({
+      success: true,
+      code,
+    });
   },
 };

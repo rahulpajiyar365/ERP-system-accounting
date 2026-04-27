@@ -3,6 +3,52 @@ import type { PrimaryGroup } from "../../../../prisma/generated/client";
 import { prisma } from "../../../config/prisma";
 
 export const accountGroupRepository = {
+  async getAccountGroupAllDataInThatCompany(
+    params: {
+      page?: number;
+      limit?: number;
+    },
+    companyId: string,
+  ) {
+    const { page = 1, limit = 20 } = params;
+    if (!companyId) {
+      throw "something went wrong -ci";
+    }
+    const safeLimit = Math.min(limit, 50);
+    const skip = (page - 1) * safeLimit;
+
+    const [data, total] = await Promise.all([
+      prisma.accountGroup.findMany({
+        where: { companyId },
+        skip,
+        take: safeLimit,
+        orderBy: {
+          createdAt: "desc", // newest first, fixed
+        },
+        select: {
+          id: true,
+          groupName: true,
+          code: true,
+          schedule: true,
+          primaryGroup: true,
+          createdAt: true,
+        },
+      }),
+      prisma.accountGroup.count({
+        where: { companyId },
+      }),
+    ]);
+
+    return {
+      data,
+      meta: {
+        total,
+        page,
+        limit: safeLimit,
+        totalPages: Math.ceil(total / safeLimit),
+      },
+    };
+  },
   createAccountGroup(data: {
     groupName: string;
     code: string;
@@ -56,7 +102,7 @@ export const accountGroupRepository = {
     });
   },
   updateAccountGroup(data: {
-    accounGroupId: string;
+    accountGroupId: string;
     companyId: string;
     schedule?: number;
     primaryGroup?: PrimaryGroup;

@@ -26,3 +26,7 @@ export type updateAccountGroupDto={
 export type searchAccountGroupDataDto={
     search:string;
 }
+export type getAccountGroupAllDataInThatCompanyDTO={
+    limit?:number;
+    page?:number;
+}
