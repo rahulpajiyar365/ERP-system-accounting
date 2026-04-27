@@ -93,3 +93,20 @@ enum PrimaryGroup {
   EXPENDITURE
   EQUITY
 }
+
+model AccountSubGroup {
+  id               String    @id @default(uuid())
+  groupSubName     String 
+  code           String
+
+accountGroupId     String
+accountGroup  accountGroup @relation(fields:[accountGroupId], references:[id], onDelete:Cascade)
+
+  companyId       String
+  company       Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+
+createdAt DateTime @default(now())  @db.Timestamptz(6)
+}
+
+
