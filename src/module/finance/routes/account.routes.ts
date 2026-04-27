@@ -13,6 +13,5 @@ accountRouter.post("/account-group",authMiddleware, requireRole(Role.ADMIN, Role
 accountRouter.delete("/account-group",authMiddleware, requireRole(Role.ADMIN, Role.MASTER), accountGroupController.deleteAccountGroup);
 accountRouter.patch("/account-group",authMiddleware, requireRole(Role.ADMIN, Role.MASTER), accountGroupController.updateAccountGroup);
 accountRouter.post("/code",authMiddleware, requireRole(Role.ADMIN, Role.MASTER), accountGroupController.codeGenerate);
-
 accountRouter.post("/account-group/search",authMiddleware, requireRole(Role.ADMIN, Role.MASTER), accountGroupController.searchAccountGroup);
 

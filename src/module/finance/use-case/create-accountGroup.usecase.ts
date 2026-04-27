@@ -11,11 +11,9 @@ export const createAccountGroupUsecase=async  (
 )=>{
     const {groupName,schedule,code,primaryGroup} = params
 
-    const user = await accountGroupRepository.createAccountGroup({
+    const accountGroupData = await accountGroupRepository.createAccountGroup({
            groupName,schedule,code,primaryGroup,companyId   })
-     console.warn("\n--------------\n"+user +"\n")
-     
-      return user;
+    return accountGroupData;
     
     
 }

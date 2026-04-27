@@ -35,12 +35,14 @@ export const accountGroupController = {
       });
     } catch (e: any) {
       // validation error
+      logger.warn("zod----------\n"+e);
       if (e.name === "ZodError") {
         return response.status(400).json({
           success: false,
           errors: e.errors,
         });
       }
+      logger.warn("primsa----------\n"+e);
 
       // prisma examples
       if (e.code === "P2002") {
@@ -49,6 +51,7 @@ export const accountGroupController = {
           message: "Duplicate entry",
         });
       }
+            logger.warn("rest----------\n"+e);
 
       return response.status(500).json({
         success: false,
