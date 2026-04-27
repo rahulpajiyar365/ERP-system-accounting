@@ -10,3 +10,5 @@ export const accountRouter = Router();
 
 
 accountRouter.post("/account-group",authMiddleware, requireRole(Role.ADMIN, Role.MASTER), accountGroupController.createAccountGroup);
+
+accountRouter.get("/account-group", authMiddleware, requireRole(Role.ADMIN, Role.MASTER), accountGroupController.getAccountGroup);

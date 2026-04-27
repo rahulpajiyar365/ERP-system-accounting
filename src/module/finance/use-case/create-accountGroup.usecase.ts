@@ -13,7 +13,6 @@ export const createAccountGroupUsecase=async  (
 
     const user = await accountGroupRepository.createAccountGroup({
            groupName,schedule,code,primaryGroup,companyId   })
-     console.warn("\n--------------\n"+user +"\n")
      
       return user;
     
