@@ -33,7 +33,7 @@ export const searchAccountGroupSchema=z.object({
     search:z.string().min(1)
 })
 export const codeGenerateSchema=z.object({
-    groupName:z.string().min(1)
+    name:z.string().min(2)
 })
 
 export const getAccountGroupAllDataInThatCompanySchmea = z.object({

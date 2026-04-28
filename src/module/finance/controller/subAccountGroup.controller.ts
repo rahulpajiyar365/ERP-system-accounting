@@ -9,7 +9,7 @@ import { deltesubAccountGroupUsecase } from "../use-case/subGroup.use-case/delet
 import { deletesubAccountGroupSchema, getSubAccountGroupAllDataInThatCompanySchmea, searchSubAccountGroupSchema, subAccountGroupSchema, subGroupCodeGeneratorSchema, updateSubAccountGroupSchema } from "../zod/subAccountGroup.schema";
 import { updatesubAccountGroupUsecase } from "../use-case/subGroup.use-case/update-subAccountGroup.use-case";
 import { searchSubAccountGroupUsecase } from "../use-case/subGroup.use-case/search-subAccountGroup.usecase";
-import { subGroupCodeGenerator } from "../use-case/subGroup.use-case/subGroup-codeGenerator.usecase";
+import { codeGenerator } from "../use-case/codeGenerator.usecase";
 
 export const subAccountGroupController = {
   
@@ -315,7 +315,7 @@ export const subAccountGroupController = {
       if (!request.auth?.companyId) {
         return response.status(401).json({ success: false });
       }
-      const code = await subGroupCodeGenerator(subGroupName);
+      const code = await codeGenerator(subGroupName);
       console.log(code);
       return response.status(200).json({
         success: true,

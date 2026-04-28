@@ -300,11 +300,11 @@ export const accountGroupController = {
     }
   },
   async codeGenerate(request: Request, response: Response) {
-    const { groupName } = codeGenerateSchema.parse(request.body);
+    const { name } = codeGenerateSchema.parse(request.body);
     if (!request.auth?.companyId) {
       return response.status(401).json({ success: false });
     }
-    const code = await codeGenerator(groupName);
+    const code = await codeGenerator(name);
     console.log(code);
     return response.status(200).json({
       success: true,
