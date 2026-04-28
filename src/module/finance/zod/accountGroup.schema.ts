@@ -37,6 +37,6 @@ export const codeGenerateSchema=z.object({
 })
 
 export const getAccountGroupAllDataInThatCompanySchmea = z.object({
-  page:z.int().optional(),
-  limit:z.int().optional()
+  page:z.number().int().optional(),
+  limit:z.number().int().optional()
 });

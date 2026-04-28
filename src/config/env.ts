@@ -27,7 +27,7 @@ export const env = {
   accessTokenTtl: process.env.ACCESS_TOKEN_TTL ?? "15m",
   refreshCookieName: process.env.REFRESH_COOKIE_NAME ?? "hnt_refresh_token",
   corsOrigins: parseOrigins(process.env.CORS_ORIGIN),
-  sessionTimeoutMs: 15 * 60 * 1000,
+  sessionTimeoutMs: 60 * 60 * 1000,
   maxFailedLoginAttempts: 5,
   accountLockDurationMs: 15 * 60 * 1000, // 15 minutes
 };

@@ -7,15 +7,15 @@ import {
   searchAccountGroupSchema,
   updateAccountGroupSchema,
 } from "../zod/accountGroup.schema";
-import { createAccountGroupUsecase } from "../use-case/create-accountGroup.usecase";
-import { updateAcountGroupUsecase } from "../use-case/update-accountGroup.usecase";
 import { ZodError } from "zod";
 import { Prisma } from "../../../../prisma/generated/client";
-import { delteAccountGroupUsecase } from "../use-case/delete-accountGroup.usecase";
 import { logger } from "../../../config/logger";
+import { createAccountGroupUsecase } from "../use-case/create-accountGroup.usecase";
+import { getAccountGroupAllDataInThatCompanyUseCase } from "../use-case/get-accountGroup.usecase";
+import { updateAcountGroupUsecase } from "../use-case/update-accountGroup.usecase";
+import { delteAccountGroupUsecase } from "../use-case/delete-accountGroup.usecase";
 import { searchAccountGroupUsecase } from "../use-case/search-accountGroup.usecase";
 import { codeGenerator } from "../use-case/codeGenerator.usecase";
-import { getAccountGroupAllDataInThatCompanyUseCase } from "../use-case/get-accountGroup.usecase";
 
 export const accountGroupController = {
   async createAccountGroup(request: Request, response: Response) {
@@ -76,8 +76,14 @@ export const accountGroupController = {
       if (!payload.page) {
         data.page = 1;
       }
+      else{
+        data.page=payload.page
+      }
       if (!payload.limit) {
         data.limit = 20;
+      }
+      else{
+        data.limit=payload.limit
       }
 
       const result = await getAccountGroupAllDataInThatCompanyUseCase(

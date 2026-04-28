@@ -8,25 +8,26 @@ datasource db {
 }
 
 model Company {
-  id             String          @id @default(uuid())
-  name           String          @unique
-  isActive       Boolean         @default(true)
-  createdAt      DateTime        @default(now()) @db.Timestamptz(6)
-  financialYears FinancialYear[]
-  users          User[]
-  accountGroups  AccountGroup[]
+  id               String            @id @default(uuid())
+  name             String            @unique
+  isActive         Boolean           @default(true)
+  createdAt        DateTime          @default(now()) @db.Timestamptz(6)
+  accountGroups    AccountGroup[]
+  accountSubGroups AccountSubGroup[]
+  financialYears   FinancialYear[]
+  users            User[]
 }
 
 model FinancialYear {
-  id        String   @id @default(uuid())
-  companyId String
-  startDate DateTime @db.Timestamptz(6)
-  endDate   DateTime @db.Timestamptz(6)
-  startDateBs String  @default("")
-  endDateBs  String   @default("")
-  isActive  Boolean  @default(true)
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
-  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  id          String   @id @default(uuid())
+  companyId   String
+  startDate   DateTime @db.Timestamptz(6)
+  endDate     DateTime @db.Timestamptz(6)
+  startDateBs String   @default("")
+  endDateBs   String   @default("")
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
   @@index([companyId, isActive])
 }
@@ -60,32 +61,44 @@ model Session {
   user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-enum Role {
-  MASTER
-  ADMIN
-  USER
-}
-
-
 model AccountGroup {
-  id            String        @id @default(uuid())
-  groupName     String
-  code          String
-  schedule      Int
-  primaryGroup  PrimaryGroup
-
-  companyId     String
-  company       Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
-
-  createdAt     DateTime      @default(now()) @db.Timestamptz(6)
+  id               String            @id @default(uuid())
+  groupName        String
+  code             String
+  schedule         Int
+  primaryGroup     PrimaryGroup
+  companyId        String
+  createdAt        DateTime          @default(now()) @db.Timestamptz(6)
+  company          Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  accountSubGroups AccountSubGroup[]
 
   @@unique([companyId, code])
   @@unique([companyId, groupName])
   @@unique([id, companyId])
-
   @@index([companyId])
   @@index([groupName])
-  
+}
+
+model AccountSubGroup {
+  id             String       @id @default(uuid())
+  subGroupName   String
+  code           String
+  createdAt      DateTime     @default(now()) @db.Timestamptz(6)
+  accountGroupId String
+  accountGroup   AccountGroup @relation(fields: [accountGroupId], references: [id], onDelete: Cascade)
+  companyId      String
+  company        Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, code])
+  @@unique([companyId, subGroupName])
+  @@unique([id, companyId])
+  @@index([id,accountGroupId])
+}
+
+enum Role {
+  MASTER
+  ADMIN
+  USER
 }
 
 enum PrimaryGroup {

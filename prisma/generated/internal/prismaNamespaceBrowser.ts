@@ -55,7 +55,8 @@ export const ModelName = {
   FinancialYear: 'FinancialYear',
   User: 'User',
   Session: 'Session',
-  AccountGroup: 'AccountGroup'
+  AccountGroup: 'AccountGroup',
+  AccountSubGroup: 'AccountSubGroup'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -139,6 +140,18 @@ export const AccountGroupScalarFieldEnum = {
 } as const
 
 export type AccountGroupScalarFieldEnum = (typeof AccountGroupScalarFieldEnum)[keyof typeof AccountGroupScalarFieldEnum]
+
+
+export const AccountSubGroupScalarFieldEnum = {
+  id: 'id',
+  subGroupName: 'subGroupName',
+  code: 'code',
+  accountGroupId: 'accountGroupId',
+  companyId: 'companyId',
+  createdAt: 'createdAt'
+} as const
+
+export type AccountSubGroupScalarFieldEnum = (typeof AccountSubGroupScalarFieldEnum)[keyof typeof AccountSubGroupScalarFieldEnum]
 
 
 export const SortOrder = {
