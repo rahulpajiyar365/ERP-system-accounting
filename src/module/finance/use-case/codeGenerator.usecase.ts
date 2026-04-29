@@ -8,7 +8,7 @@ export const codeGenerator = async (groupName: string): Promise<string> => {
 
   const prefix = groupName.trim().slice(0, 2).toUpperCase();
 
-  const maxLength = 10;
+  const maxLength = 8;
   const remainingLength = maxLength - prefix.length;
 
   let digits = "";

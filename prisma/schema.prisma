@@ -16,6 +16,8 @@ model Company {
   accountSubGroups AccountSubGroup[]
   financialYears   FinancialYear[]
   users            User[]
+  accountGroupOne  AccountGroupOne[]
+
 }
 
 model FinancialYear {
@@ -88,7 +90,7 @@ model AccountSubGroup {
   accountGroup   AccountGroup @relation(fields: [accountGroupId], references: [id], onDelete: Cascade)
   companyId      String
   company        Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
-
+  accountGroupOne  AccountGroupOne[]
   @@unique([companyId, code])
   @@unique([companyId, subGroupName])
   @@unique([id, companyId])
@@ -107,4 +109,21 @@ enum PrimaryGroup {
   INCOME
   EXPENDITURE
   EQUITY
+}
+
+
+model AccountGroupOne {
+  id                  String          @id @default(uuid())
+  accountGroupOneName String
+  code                String
+  accountSubGroupId   String
+  accountSubGroup     AccountSubGroup @relation(fields: [accountSubGroupId], references: [id], onDelete: Cascade)
+  companyId           String
+  company             Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt           DateTime        @default(now()) @db.Timestamptz(6)
+
+  @@unique([companyId, code])
+  @@unique([companyId, accountGroupOneName])
+  @@unique([id, companyId])
+  @@index([id, accountSubGroupId])
 }

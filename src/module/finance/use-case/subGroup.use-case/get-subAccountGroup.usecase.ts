@@ -4,11 +4,13 @@ import { subAccountGroupRepository } from "../../repository/subAccountGroup.repo
 
 
 export const getSubAccountGroupAllDataInThatCompanyUseCase = async (
-  params: getSubAccountGroupAllDataInThatCompanyDTO,
+  params: {
+    request: Request;
+  } & getSubAccountGroupAllDataInThatCompanyDTO,
   companyId: string
 ) => {
   const data = params
 
   const searchData = await subAccountGroupRepository.getSubAccountGroupAllDataInThatCompany(data, companyId)
-      return searchData; 
-  } 
+  return searchData;
+} 

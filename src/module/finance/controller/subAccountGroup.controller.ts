@@ -1,4 +1,4 @@
-import type {Request, Response } from "express";
+import type { Request, Response } from "express";
 
 import { ZodError } from "zod";
 import { Prisma } from "../../../../prisma/generated/client";
@@ -9,10 +9,10 @@ import { deltesubAccountGroupUsecase } from "../use-case/subGroup.use-case/delet
 import { deletesubAccountGroupSchema, getSubAccountGroupAllDataInThatCompanySchmea, searchSubAccountGroupSchema, subAccountGroupSchema, subGroupCodeGeneratorSchema, updateSubAccountGroupSchema } from "../zod/subAccountGroup.schema";
 import { updatesubAccountGroupUsecase } from "../use-case/subGroup.use-case/update-subAccountGroup.use-case";
 import { searchSubAccountGroupUsecase } from "../use-case/subGroup.use-case/search-subAccountGroup.usecase";
-import { codeGenerator } from "../use-case/codeGenerator.usecase";
+import { subGroupCodeGenerator } from "../use-case/subGroup.use-case/subGroup-codeGenerator.usecase";
 
 export const subAccountGroupController = {
-  
+
   async createSubAccountGroup(request: Request, response: Response) {
     try {
       const payload = subAccountGroupSchema.parse(request.body);
@@ -30,50 +30,41 @@ export const subAccountGroupController = {
         success: true,
         data: result,
       });
-    } catch (e: unknown) {
-      if (e instanceof ZodError) {
+    } catch (e: any) {
+      // validation error
+      logger.warn("zod----------\n" + e);
+      if (e.name === "ZodError") {
         return response.status(400).json({
           success: false,
-          errors: e.issues,
+          errors: e.errors,
         });
       }
+      logger.warn("primsa----------\n" + e);
 
-      if (e instanceof Prisma.PrismaClientKnownRequestError) {
-        if (e.code === "P2002") {
-          return response.status(409).json({
-            success: false,
-            message: "Duplicate entry",
-          });
-        }
-
-        if (e.code === "P2003") {
-          return response.status(409).json({
-            success: false,
-            message: "Invalid reference — account group does not exist",
-          });
-        }
+      // prisma examples
+      if (e.code === "P2002") {
+        return response.status(409).json({
+          success: false,
+          message: "Duplicate entry",
+        });
       }
-
-      logger.error(e);
+      logger.warn("rest----------\n" + e);
 
       return response.status(500).json({
         success: false,
-        message: "Internal server error",
       });
     }
   },
-  
-  
+
+
   async getSubAccountGroupAllDataInThatCompany(
     request: Request,
     response: Response,
   ) {
     try {
-      // Read from query params since this is a GET route (GET requests don't have a body)
-      const payload = getSubAccountGroupAllDataInThatCompanySchmea.parse({
-        page: request.query.page ? Number(request.query.page) : undefined,
-        limit: request.query.limit ? Number(request.query.limit) : undefined,
-      });
+      const payload = getSubAccountGroupAllDataInThatCompanySchmea.parse(
+        request.body,
+      );
       const data: any = {};
 
       if (!request.auth?.companyId) {
@@ -82,14 +73,14 @@ export const subAccountGroupController = {
       if (!payload.page) {
         data.page = 1;
       }
-      else{
-        data.page=payload.page
+      else {
+        data.page = payload.page
       }
       if (!payload.limit) {
         data.limit = 20;
       }
-      else{
-        data.limit=payload.limit
+      else {
+        data.limit = payload.limit
       }
 
       const result = await getSubAccountGroupAllDataInThatCompanyUseCase(
@@ -131,8 +122,6 @@ export const subAccountGroupController = {
           });
         }
       }
-
-      logger.error(e);
 
       return response.status(500).json({
         success: false,
@@ -176,19 +165,17 @@ export const subAccountGroupController = {
         if (e.code === "P2025") {
           return response.status(404).json({
             success: false,
-            message: "Sub account group not found",
+            message: "Record not found",
           });
         }
 
         if (e.code === "P2003") {
           return response.status(409).json({
             success: false,
-            message: "Invalid reference — account group does not exist",
+            message: "Invalid reference",
           });
         }
       }
-
-      logger.error(e);
 
       return response.status(500).json({
         success: false,
@@ -226,13 +213,13 @@ export const subAccountGroupController = {
           case "P2025": // Record not found
             return response.status(404).json({
               success: false,
-              message: "Sub account group not found",
+              message: "Account group not found",
             });
 
           case "P2003": // FK constraint
             return response.status(409).json({
               success: false,
-              message: "Cannot delete: sub account group is in use",
+              message: "Cannot delete: account group is in use",
             });
 
           default:
@@ -283,13 +270,13 @@ export const subAccountGroupController = {
           case "P2025": // Record not found
             return response.status(404).json({
               success: false,
-              message: "Sub account group not found",
+              message: "Account group not found",
             });
 
           case "P2003": // FK constraint
             return response.status(409).json({
               success: false,
-              message: "Cannot delete: sub account group is in use",
+              message: "Cannot delete: account group is in use",
             });
 
           default:
@@ -310,31 +297,17 @@ export const subAccountGroupController = {
     }
   },
   async subGroupCodeGenerator(request: Request, response: Response) {
-    try {
-      const { subGroupName } = subGroupCodeGeneratorSchema.parse(request.body);
-      if (!request.auth?.companyId) {
-        return response.status(401).json({ success: false });
-      }
-      const code = await codeGenerator(subGroupName);
-      console.log(code);
-      return response.status(200).json({
-        success: true,
-        code,
-      });
-    } catch (e: unknown) {
-      if (e instanceof ZodError) {
-        return response.status(400).json({
-          success: false,
-          errors: e.issues,
-        });
-      }
-
-      logger.error(e);
-
-      return response.status(500).json({
-        success: false,
-        message: "Internal server error",
-      });
+    const { subGroupName } = subGroupCodeGeneratorSchema.parse(request.body);
+    if (!request.auth?.companyId) {
+      return response.status(401).json({ success: false });
     }
+    const code = await subGroupCodeGenerator(subGroupName);
+    console.log(code);
+    return response.status(200).json({
+      success: true,
+      code,
+    });
   },
 };
+
+
