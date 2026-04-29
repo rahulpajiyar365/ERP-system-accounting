@@ -43,7 +43,7 @@ export const authMiddleware = async (
       companyId: session.user.companyId,
       mustChangePassword: session.user.mustChangePassword,
     };
-
+console.log(request.auth);
     next();
   } catch (error) {
     if (error instanceof Error) {

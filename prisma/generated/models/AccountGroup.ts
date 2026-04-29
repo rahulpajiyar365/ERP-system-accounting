@@ -233,6 +233,7 @@ export type AccountGroupWhereInput = {
   companyId?: Prisma.StringFilter<"AccountGroup"> | string
   createdAt?: Prisma.DateTimeFilter<"AccountGroup"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
+  accountSubGroups?: Prisma.AccountSubGroupListRelationFilter
 }
 
 export type AccountGroupOrderByWithRelationInput = {
@@ -244,12 +245,14 @@ export type AccountGroupOrderByWithRelationInput = {
   companyId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   company?: Prisma.CompanyOrderByWithRelationInput
+  accountSubGroups?: Prisma.AccountSubGroupOrderByRelationAggregateInput
 }
 
 export type AccountGroupWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   companyId_code?: Prisma.AccountGroupCompanyIdCodeCompoundUniqueInput
   companyId_groupName?: Prisma.AccountGroupCompanyIdGroupNameCompoundUniqueInput
+  id_companyId?: Prisma.AccountGroupIdCompanyIdCompoundUniqueInput
   AND?: Prisma.AccountGroupWhereInput | Prisma.AccountGroupWhereInput[]
   OR?: Prisma.AccountGroupWhereInput[]
   NOT?: Prisma.AccountGroupWhereInput | Prisma.AccountGroupWhereInput[]
@@ -260,7 +263,8 @@ export type AccountGroupWhereUniqueInput = Prisma.AtLeast<{
   companyId?: Prisma.StringFilter<"AccountGroup"> | string
   createdAt?: Prisma.DateTimeFilter<"AccountGroup"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
-}, "id" | "companyId_code" | "companyId_groupName">
+  accountSubGroups?: Prisma.AccountSubGroupListRelationFilter
+}, "id" | "companyId_code" | "companyId_groupName" | "id_companyId">
 
 export type AccountGroupOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -298,6 +302,7 @@ export type AccountGroupCreateInput = {
   primaryGroup: $Enums.PrimaryGroup
   createdAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutAccountGroupsInput
+  accountSubGroups?: Prisma.AccountSubGroupCreateNestedManyWithoutAccountGroupInput
 }
 
 export type AccountGroupUncheckedCreateInput = {
@@ -308,6 +313,7 @@ export type AccountGroupUncheckedCreateInput = {
   primaryGroup: $Enums.PrimaryGroup
   companyId: string
   createdAt?: Date | string
+  accountSubGroups?: Prisma.AccountSubGroupUncheckedCreateNestedManyWithoutAccountGroupInput
 }
 
 export type AccountGroupUpdateInput = {
@@ -318,6 +324,7 @@ export type AccountGroupUpdateInput = {
   primaryGroup?: Prisma.EnumPrimaryGroupFieldUpdateOperationsInput | $Enums.PrimaryGroup
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutAccountGroupsNestedInput
+  accountSubGroups?: Prisma.AccountSubGroupUpdateManyWithoutAccountGroupNestedInput
 }
 
 export type AccountGroupUncheckedUpdateInput = {
@@ -328,6 +335,7 @@ export type AccountGroupUncheckedUpdateInput = {
   primaryGroup?: Prisma.EnumPrimaryGroupFieldUpdateOperationsInput | $Enums.PrimaryGroup
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountSubGroups?: Prisma.AccountSubGroupUncheckedUpdateManyWithoutAccountGroupNestedInput
 }
 
 export type AccountGroupCreateManyInput = {
@@ -379,6 +387,11 @@ export type AccountGroupCompanyIdGroupNameCompoundUniqueInput = {
   groupName: string
 }
 
+export type AccountGroupIdCompanyIdCompoundUniqueInput = {
+  id: string
+  companyId: string
+}
+
 export type AccountGroupCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   groupName?: Prisma.SortOrder
@@ -415,6 +428,11 @@ export type AccountGroupMinOrderByAggregateInput = {
 
 export type AccountGroupSumOrderByAggregateInput = {
   schedule?: Prisma.SortOrder
+}
+
+export type AccountGroupScalarRelationFilter = {
+  is?: Prisma.AccountGroupWhereInput
+  isNot?: Prisma.AccountGroupWhereInput
 }
 
 export type AccountGroupCreateNestedManyWithoutCompanyInput = {
@@ -463,6 +481,20 @@ export type EnumPrimaryGroupFieldUpdateOperationsInput = {
   set?: $Enums.PrimaryGroup
 }
 
+export type AccountGroupCreateNestedOneWithoutAccountSubGroupsInput = {
+  create?: Prisma.XOR<Prisma.AccountGroupCreateWithoutAccountSubGroupsInput, Prisma.AccountGroupUncheckedCreateWithoutAccountSubGroupsInput>
+  connectOrCreate?: Prisma.AccountGroupCreateOrConnectWithoutAccountSubGroupsInput
+  connect?: Prisma.AccountGroupWhereUniqueInput
+}
+
+export type AccountGroupUpdateOneRequiredWithoutAccountSubGroupsNestedInput = {
+  create?: Prisma.XOR<Prisma.AccountGroupCreateWithoutAccountSubGroupsInput, Prisma.AccountGroupUncheckedCreateWithoutAccountSubGroupsInput>
+  connectOrCreate?: Prisma.AccountGroupCreateOrConnectWithoutAccountSubGroupsInput
+  upsert?: Prisma.AccountGroupUpsertWithoutAccountSubGroupsInput
+  connect?: Prisma.AccountGroupWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AccountGroupUpdateToOneWithWhereWithoutAccountSubGroupsInput, Prisma.AccountGroupUpdateWithoutAccountSubGroupsInput>, Prisma.AccountGroupUncheckedUpdateWithoutAccountSubGroupsInput>
+}
+
 export type AccountGroupCreateWithoutCompanyInput = {
   id?: string
   groupName: string
@@ -470,6 +502,7 @@ export type AccountGroupCreateWithoutCompanyInput = {
   schedule: number
   primaryGroup: $Enums.PrimaryGroup
   createdAt?: Date | string
+  accountSubGroups?: Prisma.AccountSubGroupCreateNestedManyWithoutAccountGroupInput
 }
 
 export type AccountGroupUncheckedCreateWithoutCompanyInput = {
@@ -479,6 +512,7 @@ export type AccountGroupUncheckedCreateWithoutCompanyInput = {
   schedule: number
   primaryGroup: $Enums.PrimaryGroup
   createdAt?: Date | string
+  accountSubGroups?: Prisma.AccountSubGroupUncheckedCreateNestedManyWithoutAccountGroupInput
 }
 
 export type AccountGroupCreateOrConnectWithoutCompanyInput = {
@@ -520,6 +554,62 @@ export type AccountGroupScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"AccountGroup"> | Date | string
 }
 
+export type AccountGroupCreateWithoutAccountSubGroupsInput = {
+  id?: string
+  groupName: string
+  code: string
+  schedule: number
+  primaryGroup: $Enums.PrimaryGroup
+  createdAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutAccountGroupsInput
+}
+
+export type AccountGroupUncheckedCreateWithoutAccountSubGroupsInput = {
+  id?: string
+  groupName: string
+  code: string
+  schedule: number
+  primaryGroup: $Enums.PrimaryGroup
+  companyId: string
+  createdAt?: Date | string
+}
+
+export type AccountGroupCreateOrConnectWithoutAccountSubGroupsInput = {
+  where: Prisma.AccountGroupWhereUniqueInput
+  create: Prisma.XOR<Prisma.AccountGroupCreateWithoutAccountSubGroupsInput, Prisma.AccountGroupUncheckedCreateWithoutAccountSubGroupsInput>
+}
+
+export type AccountGroupUpsertWithoutAccountSubGroupsInput = {
+  update: Prisma.XOR<Prisma.AccountGroupUpdateWithoutAccountSubGroupsInput, Prisma.AccountGroupUncheckedUpdateWithoutAccountSubGroupsInput>
+  create: Prisma.XOR<Prisma.AccountGroupCreateWithoutAccountSubGroupsInput, Prisma.AccountGroupUncheckedCreateWithoutAccountSubGroupsInput>
+  where?: Prisma.AccountGroupWhereInput
+}
+
+export type AccountGroupUpdateToOneWithWhereWithoutAccountSubGroupsInput = {
+  where?: Prisma.AccountGroupWhereInput
+  data: Prisma.XOR<Prisma.AccountGroupUpdateWithoutAccountSubGroupsInput, Prisma.AccountGroupUncheckedUpdateWithoutAccountSubGroupsInput>
+}
+
+export type AccountGroupUpdateWithoutAccountSubGroupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  groupName?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  schedule?: Prisma.IntFieldUpdateOperationsInput | number
+  primaryGroup?: Prisma.EnumPrimaryGroupFieldUpdateOperationsInput | $Enums.PrimaryGroup
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutAccountGroupsNestedInput
+}
+
+export type AccountGroupUncheckedUpdateWithoutAccountSubGroupsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  groupName?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  schedule?: Prisma.IntFieldUpdateOperationsInput | number
+  primaryGroup?: Prisma.EnumPrimaryGroupFieldUpdateOperationsInput | $Enums.PrimaryGroup
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type AccountGroupCreateManyCompanyInput = {
   id?: string
   groupName: string
@@ -536,6 +626,7 @@ export type AccountGroupUpdateWithoutCompanyInput = {
   schedule?: Prisma.IntFieldUpdateOperationsInput | number
   primaryGroup?: Prisma.EnumPrimaryGroupFieldUpdateOperationsInput | $Enums.PrimaryGroup
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountSubGroups?: Prisma.AccountSubGroupUpdateManyWithoutAccountGroupNestedInput
 }
 
 export type AccountGroupUncheckedUpdateWithoutCompanyInput = {
@@ -545,6 +636,7 @@ export type AccountGroupUncheckedUpdateWithoutCompanyInput = {
   schedule?: Prisma.IntFieldUpdateOperationsInput | number
   primaryGroup?: Prisma.EnumPrimaryGroupFieldUpdateOperationsInput | $Enums.PrimaryGroup
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountSubGroups?: Prisma.AccountSubGroupUncheckedUpdateManyWithoutAccountGroupNestedInput
 }
 
 export type AccountGroupUncheckedUpdateManyWithoutCompanyInput = {
@@ -557,6 +649,35 @@ export type AccountGroupUncheckedUpdateManyWithoutCompanyInput = {
 }
 
 
+/**
+ * Count Type AccountGroupCountOutputType
+ */
+
+export type AccountGroupCountOutputType = {
+  accountSubGroups: number
+}
+
+export type AccountGroupCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  accountSubGroups?: boolean | AccountGroupCountOutputTypeCountAccountSubGroupsArgs
+}
+
+/**
+ * AccountGroupCountOutputType without action
+ */
+export type AccountGroupCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AccountGroupCountOutputType
+   */
+  select?: Prisma.AccountGroupCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AccountGroupCountOutputType without action
+ */
+export type AccountGroupCountOutputTypeCountAccountSubGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AccountSubGroupWhereInput
+}
+
 
 export type AccountGroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -567,6 +688,8 @@ export type AccountGroupSelect<ExtArgs extends runtime.Types.Extensions.Internal
   companyId?: boolean
   createdAt?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
+  accountSubGroups?: boolean | Prisma.AccountGroup$accountSubGroupsArgs<ExtArgs>
+  _count?: boolean | Prisma.AccountGroupCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["accountGroup"]>
 
 export type AccountGroupSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -604,6 +727,8 @@ export type AccountGroupSelectScalar = {
 export type AccountGroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "groupName" | "code" | "schedule" | "primaryGroup" | "companyId" | "createdAt", ExtArgs["result"]["accountGroup"]>
 export type AccountGroupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
+  accountSubGroups?: boolean | Prisma.AccountGroup$accountSubGroupsArgs<ExtArgs>
+  _count?: boolean | Prisma.AccountGroupCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AccountGroupIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -616,6 +741,7 @@ export type $AccountGroupPayload<ExtArgs extends runtime.Types.Extensions.Intern
   name: "AccountGroup"
   objects: {
     company: Prisma.$CompanyPayload<ExtArgs>
+    accountSubGroups: Prisma.$AccountSubGroupPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1020,6 +1146,7 @@ readonly fields: AccountGroupFieldRefs;
 export interface Prisma__AccountGroupClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   company<T extends Prisma.CompanyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CompanyDefaultArgs<ExtArgs>>): Prisma.Prisma__CompanyClient<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  accountSubGroups<T extends Prisma.AccountGroup$accountSubGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccountGroup$accountSubGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountSubGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1454,6 +1581,30 @@ export type AccountGroupDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many AccountGroups to delete.
    */
   limit?: number
+}
+
+/**
+ * AccountGroup.accountSubGroups
+ */
+export type AccountGroup$accountSubGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AccountSubGroup
+   */
+  select?: Prisma.AccountSubGroupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AccountSubGroup
+   */
+  omit?: Prisma.AccountSubGroupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountSubGroupInclude<ExtArgs> | null
+  where?: Prisma.AccountSubGroupWhereInput
+  orderBy?: Prisma.AccountSubGroupOrderByWithRelationInput | Prisma.AccountSubGroupOrderByWithRelationInput[]
+  cursor?: Prisma.AccountSubGroupWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AccountSubGroupScalarFieldEnum | Prisma.AccountSubGroupScalarFieldEnum[]
 }
 
 /**

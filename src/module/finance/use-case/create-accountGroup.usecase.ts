@@ -11,10 +11,14 @@ export const createAccountGroupUsecase=async  (
 )=>{
     const {groupName,schedule,code,primaryGroup} = params
 
-    const user = await accountGroupRepository.createAccountGroup({
+    const accountGroupData = await accountGroupRepository.createAccountGroup({
            groupName,schedule,code,primaryGroup,companyId   })
+<<<<<<< HEAD
      
       return user;
+=======
+    return accountGroupData;
+>>>>>>> subaccount-controller
     
     
 }
