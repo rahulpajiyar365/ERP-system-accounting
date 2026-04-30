@@ -1,6 +1,6 @@
 import { Request } from "express";
 import { accountGroupOneDto } from "../../dto/accountGroupOne";
-import { AccountGroupOneRepository } from "../../repository/accountGroupOne.repository";
+import { AccountGroupTwoRepository } from "../../repository/accountGroupTwo.repository";
 
 export const createAccountGroupTwoUsecase = async (
   params: {
@@ -14,12 +14,12 @@ export const createAccountGroupTwoUsecase = async (
     throw new Error("Missing required fields: accountGroupTwoName, code, subAccountGroupId");
   }
 
-  const accountGroupOne = await AccountGroupOneRepository.createAccountGroupOne({
+  const accountGroupTwo = await AccountGroupTwoRepository.createAccountGroupTwo({
     accountGroupTwoName,
     code,
     accountGroupOneId: accountGroupOneId,
     companyId,
   });
 
-  return accountGroupOne;
+  return accountGroupTwo;
 };

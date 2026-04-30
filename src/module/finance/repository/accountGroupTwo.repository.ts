@@ -1,7 +1,7 @@
 import { prisma } from "../../../config/prisma";
 
 export const AccountGroupTwoRepository = {
-  createAccountGroupOne(data: {
+  createAccountGroupTwo(data: {
     accountGroupTwoName: string;
     code: string;
     accountGroupOneId: string;
@@ -27,7 +27,7 @@ export const AccountGroupTwoRepository = {
     const skip = (page - 1) * safeLimit;
 
     const [data, total] = await Promise.all([
-      prisma.accountGroupOne.findMany({
+      prisma.accountGroupTwo.findMany({
         where: { companyId },
         skip,
         take: safeLimit,
@@ -38,7 +38,7 @@ export const AccountGroupTwoRepository = {
           id: true,
           accountGroupTwoName: true,
           code: true,
-          accountSubGroupId: true,
+          accountGroupOneId: true,
           createdAt: true,
         },
       }),
@@ -61,7 +61,7 @@ export const AccountGroupTwoRepository = {
   searchAccountGroupTwo(params: { search?: string; companyId: string }) {
     const { search, companyId } = params;
 
-    return prisma.accountGroupOne.findMany({
+    return prisma.accountGroupTwo.findMany({
       where: {
         companyId,
 

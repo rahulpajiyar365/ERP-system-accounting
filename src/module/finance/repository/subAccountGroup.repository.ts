@@ -57,36 +57,34 @@ export const subAccountGroupRepository = {
     };
   },
 
-  searchSubAccountGroup(params: { search?: string; companyId: string }) {
-    const { search, companyId } = params;
+ searchSubAccountGroup(params: { search?: string; companyId: string }) {
+  const { search, companyId } = params;
 
-    return prisma.accountSubGroup.findMany({
-      where: {
-        companyId,
-        subGroupNameId
-
-        ...(search && {
-          OR: [
-            {
-              subGroupName: {
-                contains: search,
-                mode: "insensitive",
-              },
+  return prisma.accountSubGroup.findMany({
+    where: {
+      companyId,
+      ...(search && {
+        OR: [
+          {
+            subGroupName: {
+              contains: search,
+              mode: "insensitive",
             },
-            {
-              code: {
-                contains: search,
-                mode: "insensitive",
-              },
+          },
+          {
+            code: {
+              contains: search,
+              mode: "insensitive",
             },
-          ],
-        }),
-      },
-      orderBy: {
-        subGroupName: "asc",
-      },
-    });
-  },
+          },
+        ],
+      }),
+    },
+    orderBy: {
+      subGroupName: "asc",
+    },
+  });
+},
 
   deleteSubAccountGroup(data: {
     subAccountGroupId: string;

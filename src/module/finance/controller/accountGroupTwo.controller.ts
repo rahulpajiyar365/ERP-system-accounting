@@ -7,17 +7,23 @@ import { codeGenerator } from "../use-case/codeGenerator.usecase";
 import { updateAccountGroupTwoUsecase } from "../use-case/AccountGroupTwo.use-case/update-AccountGroupTwo.use-case";
 import { deleteAccountGroupTwoUsecase } from "../use-case/AccountGroupTwo.use-case/delete-AccountGroupTwo.use-case";
 import { searchAccountGroupTwoUsecase } from "../use-case/AccountGroupTwo.use-case/search-AccountGroupTwo.usecase";
-import { accountGroupTwoCodeGeneratorSchema, accountGroupTwoSchema, deleteAccountGroupTwoSchema, getAccountGroupTwoAllDataInThatCompanySchema, searchAccountGroupTwoSchema, updateAccountGroupTwoSchema } from "../zod/accountGroupTwo.schema";
+import {
+  accountGroupTwoCodeGeneratorSchema,
+  accountGroupTwoSchema,
+  deleteAccountGroupTwoSchema,
+  getAccountGroupTwoAllDataInThatCompanySchema,
+  searchAccountGroupTwoSchema,
+  updateAccountGroupTwoSchema,
+} from "../zod/accountGroupTwo.schema";
 import { createAccountGroupTwoUsecase } from "../use-case/AccountGroupTwo.use-case/create-AccountGroupTwo.use-case";
 import { getAccountGroupTwoAllDataInThatCompanyUseCase } from "../use-case/AccountGroupTwo.use-case/get-AccountGroupTwo.usecase";
 
 export const accountGroupTwoController = {
-
   async createAccountGroupTwo(request: Request, response: Response) {
     try {
       const payload = accountGroupTwoSchema.parse(request.body);
       console.log(payload);
-      console.log(payload);
+    
       if (!request.auth?.companyId) {
         return response.status(401).json({ success: false });
       }
@@ -57,7 +63,6 @@ export const accountGroupTwoController = {
     }
   },
 
-
   async getAccountGroupTwoAllDataInThatCompany(
     request: Request,
     response: Response,
@@ -73,15 +78,13 @@ export const accountGroupTwoController = {
       }
       if (!payload.page) {
         data.page = 1;
-      }
-      else {
-        data.page = payload.page
+      } else {
+        data.page = payload.page;
       }
       if (!payload.limit) {
         data.limit = 20;
-      }
-      else {
-        data.limit = payload.limit
+      } else {
+        data.limit = payload.limit;
       }
 
       const result = await getAccountGroupTwoAllDataInThatCompanyUseCase(
@@ -209,7 +212,6 @@ export const accountGroupTwoController = {
           errors: e.issues,
         });
       }
-      
 
       if (e instanceof Prisma.PrismaClientKnownRequestError) {
         switch (e.code) {
@@ -234,7 +236,7 @@ export const accountGroupTwoController = {
         }
       }
 
-      logger.error(e); 
+      logger.error(e);
 
       return response.status(500).json({
         success: false,
@@ -300,7 +302,9 @@ export const accountGroupTwoController = {
     }
   },
   async accountGroupTwoCodeGenerator(request: Request, response: Response) {
-    const { accountGroupTwoName } = accountGroupTwoCodeGeneratorSchema.parse(request.body);
+    const { accountGroupTwoName } = accountGroupTwoCodeGeneratorSchema.parse(
+      request.body,
+    );
     if (!request.auth?.companyId) {
       return response.status(401).json({ success: false });
     }

@@ -1,5 +1,5 @@
-import { getAccountGroupOneAllDataInThatCompanyDTO } from "../../dto/accountGroupOne";
-import { AccountGroupOneRepository } from "../../repository/accountGroupOne.repository";
+import { getAccountGroupTwoAllDataInThatCompanyDTO } from "../../dto/accountGroupTwo";
+import { AccountGroupTwoRepository } from "../../repository/accountGroupTwo.repository";
 
 export const getAccountGroupTwoAllDataInThatCompanyUseCase = async (
   params: getAccountGroupTwoAllDataInThatCompanyDTO,

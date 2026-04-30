@@ -1,12 +1,12 @@
 
 export type accountGroupTwoDto = {
-    accountGroupOneName: string,
+    accountGroupTwoName: string,
     code: string,
     accountGroupOneId: string
 };
 
 export type deleteAccountGroupTwoDto = {
-    accountGroupOneId: string
+    accountGroupTwoId: string
 }
 
 export type updateAccountGroupTwoDto = {

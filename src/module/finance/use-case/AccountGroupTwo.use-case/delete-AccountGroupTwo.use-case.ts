@@ -1,6 +1,6 @@
 import { Request } from "express";
-import { deleteAccountGroupOneDto } from "../../dto/accountGroupOne";
-import { AccountGroupOneRepository } from "../../repository/accountGroupOne.repository";
+import { deleteAccountGroupTwoDto } from "../../dto/accountGroupTwo";
+import { AccountGroupTwoRepository } from "../../repository/accountGroupTwo.repository";
 
 export const deleteAccountGroupTwoUsecase = async (
   params: {
@@ -8,9 +8,9 @@ export const deleteAccountGroupTwoUsecase = async (
   } & deleteAccountGroupTwoDto,
   companyId: string
 ) => {
-  const { accountGroupOneId } = params;
-  const result = await AccountGroupTwoRepository.deleteAccountGroupOne({
-    accountGroupOneId,
+  const { accountGroupTwoId } = params;
+  const result = await AccountGroupTwoRepository.deleteAccountGroupTwo({
+    accountGroupTwoId,
     companyId,
   });
   return result;

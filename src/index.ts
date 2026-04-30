@@ -106,8 +106,8 @@ const protectedRateLimiter = rateLimit({
 app.use("/api/auth", authRateLimiter, authRouter);
 app.use("/api/account", accountRouter);
 app.use("/api/sub-account", subAccountRouter);
-app.use("/api/account-one",accountOneRouter);
-app.use("/api/account-two",accountTwoRouter);
+app.use("/api/account-one", accountOneRouter);
+app.use("/api/account-two", accountTwoRouter);
 
 app.use(
   "/api",

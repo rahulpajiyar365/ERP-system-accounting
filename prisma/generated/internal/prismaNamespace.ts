@@ -389,7 +389,9 @@ export const ModelName = {
   User: 'User',
   Session: 'Session',
   AccountGroup: 'AccountGroup',
-  AccountSubGroup: 'AccountSubGroup'
+  AccountSubGroup: 'AccountSubGroup',
+  AccountGroupOne: 'AccountGroupOne',
+  AccountGroupTwo: 'AccountGroupTwo'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -405,7 +407,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "company" | "financialYear" | "user" | "session" | "accountGroup" | "accountSubGroup"
+    modelProps: "company" | "financialYear" | "user" | "session" | "accountGroup" | "accountSubGroup" | "accountGroupOne" | "accountGroupTwo"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -853,6 +855,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AccountGroupOne: {
+      payload: Prisma.$AccountGroupOnePayload<ExtArgs>
+      fields: Prisma.AccountGroupOneFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AccountGroupOneFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupOnePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AccountGroupOneFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupOnePayload>
+        }
+        findFirst: {
+          args: Prisma.AccountGroupOneFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupOnePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AccountGroupOneFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupOnePayload>
+        }
+        findMany: {
+          args: Prisma.AccountGroupOneFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupOnePayload>[]
+        }
+        create: {
+          args: Prisma.AccountGroupOneCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupOnePayload>
+        }
+        createMany: {
+          args: Prisma.AccountGroupOneCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AccountGroupOneCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupOnePayload>[]
+        }
+        delete: {
+          args: Prisma.AccountGroupOneDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupOnePayload>
+        }
+        update: {
+          args: Prisma.AccountGroupOneUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupOnePayload>
+        }
+        deleteMany: {
+          args: Prisma.AccountGroupOneDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AccountGroupOneUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AccountGroupOneUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupOnePayload>[]
+        }
+        upsert: {
+          args: Prisma.AccountGroupOneUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupOnePayload>
+        }
+        aggregate: {
+          args: Prisma.AccountGroupOneAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAccountGroupOne>
+        }
+        groupBy: {
+          args: Prisma.AccountGroupOneGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountGroupOneGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AccountGroupOneCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountGroupOneCountAggregateOutputType> | number
+        }
+      }
+    }
+    AccountGroupTwo: {
+      payload: Prisma.$AccountGroupTwoPayload<ExtArgs>
+      fields: Prisma.AccountGroupTwoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AccountGroupTwoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupTwoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AccountGroupTwoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupTwoPayload>
+        }
+        findFirst: {
+          args: Prisma.AccountGroupTwoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupTwoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AccountGroupTwoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupTwoPayload>
+        }
+        findMany: {
+          args: Prisma.AccountGroupTwoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupTwoPayload>[]
+        }
+        create: {
+          args: Prisma.AccountGroupTwoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupTwoPayload>
+        }
+        createMany: {
+          args: Prisma.AccountGroupTwoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AccountGroupTwoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupTwoPayload>[]
+        }
+        delete: {
+          args: Prisma.AccountGroupTwoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupTwoPayload>
+        }
+        update: {
+          args: Prisma.AccountGroupTwoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupTwoPayload>
+        }
+        deleteMany: {
+          args: Prisma.AccountGroupTwoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AccountGroupTwoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AccountGroupTwoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupTwoPayload>[]
+        }
+        upsert: {
+          args: Prisma.AccountGroupTwoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountGroupTwoPayload>
+        }
+        aggregate: {
+          args: Prisma.AccountGroupTwoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAccountGroupTwo>
+        }
+        groupBy: {
+          args: Prisma.AccountGroupTwoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountGroupTwoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AccountGroupTwoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountGroupTwoCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -969,6 +1119,32 @@ export const AccountSubGroupScalarFieldEnum = {
 } as const
 
 export type AccountSubGroupScalarFieldEnum = (typeof AccountSubGroupScalarFieldEnum)[keyof typeof AccountSubGroupScalarFieldEnum]
+
+
+export const AccountGroupOneScalarFieldEnum = {
+  id: 'id',
+  accountGroupOneName: 'accountGroupOneName',
+  code: 'code',
+  createdAt: 'createdAt',
+  accountSubGroupId: 'accountSubGroupId',
+  companyId: 'companyId',
+  parentId: 'parentId'
+} as const
+
+export type AccountGroupOneScalarFieldEnum = (typeof AccountGroupOneScalarFieldEnum)[keyof typeof AccountGroupOneScalarFieldEnum]
+
+
+export const AccountGroupTwoScalarFieldEnum = {
+  id: 'id',
+  accountGroupTwoName: 'accountGroupTwoName',
+  code: 'code',
+  companyId: 'companyId',
+  accountGroupOneId: 'accountGroupOneId',
+  createdAt: 'createdAt',
+  parentId: 'parentId'
+} as const
+
+export type AccountGroupTwoScalarFieldEnum = (typeof AccountGroupTwoScalarFieldEnum)[keyof typeof AccountGroupTwoScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1207,6 +1383,8 @@ export type GlobalOmitConfig = {
   session?: Prisma.SessionOmit
   accountGroup?: Prisma.AccountGroupOmit
   accountSubGroup?: Prisma.AccountSubGroupOmit
+  accountGroupOne?: Prisma.AccountGroupOneOmit
+  accountGroupTwo?: Prisma.AccountGroupTwoOmit
 }
 
 /* Types for Logging */

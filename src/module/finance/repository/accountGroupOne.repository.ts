@@ -117,16 +117,7 @@ export const AccountGroupOneRepository = {
       throw new Error("No fields provided for update");
     }
 
-    // return prisma.accountGroupOne.update({
-    //   where: {
-    //     id_companyId: {
-    //       id: data.accountGroupOneId,
-    //       companyId: data.companyId,
-    //     },
-    //   },
-    //   data: updateData,
-    // });
- 
+
     const result = await prisma.accountGroupOne.updateMany({
   where: { id:data.accountGroupOneId, companyId :data.companyId},  
   data: updateData
