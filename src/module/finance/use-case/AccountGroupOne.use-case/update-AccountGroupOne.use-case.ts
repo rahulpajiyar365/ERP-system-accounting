@@ -1,25 +1,19 @@
 import { Request } from "express";
-import { updateSubAccountGroupDto } from "../../dto/subAccountGroup.dto";
-import { subAccountGroupRepository } from "../../repository/subAccountGroup.repository";
+import { updateAccountGroupOneDto } from "../../dto/accountGroupOne";
+import { AccountGroupOneRepository } from "../../repository/accountGroupOne.repository";
 
-export const updatesubAccountGroupUsecase = async (
+export const updateAccountGroupOneUsecase = async (
   params: {
     request: Request;
-  } & updateSubAccountGroupDto,
+  } & updateAccountGroupOneDto,
   companyId: string,
 ) => {
-  const data: any = {};
-  const { accountGroupId, subAccountGroupId } = params;
+  const { accountGroupOneId, subAccountGroupId } = params;
 
-  if (accountGroupId != null) {
-    data.accountGroupId = accountGroupId;
-  }
-  if (subAccountGroupId != null) {
-    data.subAccountGroupId = subAccountGroupId;
-  }
-
-  data.companyId = companyId;
-  const updatedData =
-    await subAccountGroupRepository.updateSubAccountGroup(data);
+  const updatedData = await AccountGroupOneRepository.updateAccountGroupOne({
+    accountGroupOneId,
+    companyId,
+    accountSubGroupId: subAccountGroupId,
+  });
   return updatedData;
 };

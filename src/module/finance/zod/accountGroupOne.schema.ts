@@ -1,4 +1,3 @@
-import { PrimaryGroup } from "../../../../prisma/generated/client";
 import { z } from "zod";
 
 export const accountGroupOneSchema = z.object({
@@ -9,20 +8,10 @@ export const accountGroupOneSchema = z.object({
   subAccountGroupId: z.string(),
 });
 
-export const updateAccountGroupOneSchema = z
-  .object({
-    schedule: z.number().int().positive().optional(),
-    primaryGroup: z.enum(PrimaryGroup).optional(),
-    groupName: z.string().optional()
-  })
-  .refine(
-    (data) =>
-      (data.schedule != null && data.primaryGroup == null) ||
-      (data.schedule == null && data.primaryGroup != null),
-    {
-      message: "Provide exactly one of schedule or primaryGroup",
-    }
-  );
+export const updateAccountGroupOneSchema = z.object({
+  accountGroupOneId: z.string(),
+  subAccountGroupId: z.string(),
+}).strict();
 
 export const deleteAccountGroupOneSchema = z.object({
   accountGroupOneId: z.string()
@@ -34,7 +23,7 @@ export const accountGroupOneCodeGeneratorSchema = z.object({
   accountGroupOneName: z.string()
 })
 
-export const getAccountGroupOneAllDataInThatCompanySchmea = z.object({
-  page: z.int().optional(),
-  limit: z.int().optional()
+export const getAccountGroupOneAllDataInThatCompanySchema = z.object({
+  page: z.number().int().positive().optional(),
+  limit: z.number().int().positive().optional()
 });

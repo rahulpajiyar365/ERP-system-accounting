@@ -1,14 +1,12 @@
-import { getSubAccountGroupAllDataInThatCompanyDTO } from "../../dto/subAccountGroup.dto";
-import { subAccountGroupRepository } from "../../repository/subAccountGroup.repository";
+import { getAccountGroupOneAllDataInThatCompanyDTO } from "../../dto/accountGroupOne";
+import { AccountGroupOneRepository } from "../../repository/accountGroupOne.repository";
 
-
-
-export const getSubAccountGroupAllDataInThatCompanyUseCase = async (
-  params: getSubAccountGroupAllDataInThatCompanyDTO,
+export const getAccountGroupOneAllDataInThatCompanyUseCase = async (
+  params: getAccountGroupOneAllDataInThatCompanyDTO,
   companyId: string
 ) => {
-  const data = params
+  const data = params;
 
-  const searchData = await subAccountGroupRepository.getSubAccountGroupAllDataInThatCompany(data, companyId)
-      return searchData; 
-  } 
+  const searchData = await AccountGroupOneRepository.getAccountGroupOneAllDataInThatCompany(data, companyId);
+  return searchData;
+};

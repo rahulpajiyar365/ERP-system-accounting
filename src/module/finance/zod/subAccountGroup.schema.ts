@@ -9,23 +9,18 @@ export const subAccountGroupSchema = z.object({
   accountGroupId: z.string(),
 });
 
-export const updateSubAccountGroupSchema = z
-  .object({
-    schedule: z.number().int().positive().optional(),
-    primaryGroup: z.enum(PrimaryGroup).optional(),
-    groupName: z.string().optional()
-  })
-  .refine(
-    (data) =>
-      (data.schedule != null && data.primaryGroup == null) ||
-      (data.schedule == null && data.primaryGroup != null),
-    {
-      message: "Provide exactly one of schedule or primaryGroup",
-    }
-  );
+
+export const updateSubAccountGroupSchema = z.object({
+  subAccountGroupId: z.string(),        
+  subGroupName: z.string().min(2).max(60).optional(),
+  code: z.string().min(1).max(8).optional(),
+}).refine(
+  (data) => data.subGroupName != null || data.code != null,
+  { message: "Provide at least one field to update" }
+)
 
 export const deletesubAccountGroupSchema = z.object({
-  accountGroupId: z.string()
+  subAccountGroupId: z.string()
 });
 export const searchSubAccountGroupSchema = z.object({
   search: z.string().min(1)
@@ -34,7 +29,7 @@ export const subGroupCodeGeneratorSchema = z.object({
   subGroupName: z.string().min(1)
 })
 
-export const getSubAccountGroupAllDataInThatCompanySchmea = z.object({
-  page: z.int().optional(),
-  limit: z.int().optional()
+export const getSubAccountGroupAllDataInThatCompanySchema = z.object({
+  page: z.number().int().positive().optional(),
+  limit: z.number().int().positive().optional()
 });

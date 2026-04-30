@@ -13,11 +13,11 @@ model Company {
   isActive         Boolean           @default(true)
   createdAt        DateTime          @default(now()) @db.Timestamptz(6)
   accountGroups    AccountGroup[]
+  accountGroupOne  AccountGroupOne[]
   accountSubGroups AccountSubGroup[]
   financialYears   FinancialYear[]
-  users            User[]
-  accountGroupOne  AccountGroupOne[]
 
+  users            User[]
 }
 
 model FinancialYear {
@@ -29,7 +29,7 @@ model FinancialYear {
   endDateBs   String   @default("")
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now()) @db.Timestamptz(6)
-  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  company     Company  @relation(fields: [companyId], references: [id])
 
   @@index([companyId, isActive])
 }
@@ -64,37 +64,54 @@ model Session {
 }
 
 model AccountGroup {
-  id               String            @id @default(uuid())
-  groupName        String
-  code             String
-  schedule         Int
-  primaryGroup     PrimaryGroup
-  companyId        String
-  createdAt        DateTime          @default(now()) @db.Timestamptz(6)
-  company          Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  accountSubGroups AccountSubGroup[]
-
+  id           String            @id @default(uuid())
+  groupName    String
+  code         String
+  schedule     Int
+  primaryGroup PrimaryGroup
+  companyId    String
+  createdAt    DateTime          @default(now()) @db.Timestamptz(6)
+  company      Company           @relation(fields: [companyId], references: [id])
+  subGroups    AccountSubGroup[]
+  
   @@unique([companyId, code])
   @@unique([companyId, groupName])
-  @@unique([id, companyId])
   @@index([companyId])
-  @@index([groupName])
 }
 
 model AccountSubGroup {
-  id             String       @id @default(uuid())
+  id             String            @id @default(uuid())
   subGroupName   String
   code           String
-  createdAt      DateTime     @default(now()) @db.Timestamptz(6)
   accountGroupId String
-  accountGroup   AccountGroup @relation(fields: [accountGroupId], references: [id], onDelete: Cascade)
   companyId      String
-  company        Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  accountGroupOne  AccountGroupOne[]
+  createdAt      DateTime          @default(now()) @db.Timestamptz(6)
+  groups         AccountGroupOne[]
+  accountGroup   AccountGroup      @relation(fields: [accountGroupId], references: [id])
+  company        Company           @relation(fields: [companyId], references: [id])
+
   @@unique([companyId, code])
   @@unique([companyId, subGroupName])
-  @@unique([id, companyId])
-  @@index([id,accountGroupId])
+  @@index([accountGroupId])
+}
+
+model AccountGroupOne {
+  id                  String            @id @default(uuid())
+  accountGroupOneName String
+  code                String
+  createdAt           DateTime          @default(now()) @db.Timestamptz(6)
+  accountSubGroupId   String
+  companyId           String
+  parentId            String?
+  accountSubGroup     AccountSubGroup   @relation(fields: [accountSubGroupId], references: [id])
+  company             Company           @relation(fields: [companyId], references: [id])
+  parent              AccountGroupOne?  @relation("GroupHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children            AccountGroupOne[] @relation("GroupHierarchy")
+  groupTwos  AccountGroupTwo[]
+  @@unique([companyId, code])
+  @@unique([companyId, accountGroupOneName])
+  @@index([accountSubGroupId])
+  @@index([parentId])
 }
 
 enum Role {
@@ -111,38 +128,25 @@ enum PrimaryGroup {
   EQUITY
 }
 
-<<<<<<< HEAD
-model AccountSubGroup {
-  id               String    @id @default(uuid())
-  groupSubName     String 
-  code           String
+model AccountGroupTwo{
+  id String @id@default(uuid())
+  accountGroupTwoName String
+  code String
 
-accountGroupId     String
-accountGroup  accountGroup @relation(fields:[accountGroupId], references:[id], onDelete:Cascade)
+  companyId           String           
+  company             Company          @relation(fields: [companyId], references: [id], onDelete: Restrict)
 
-  companyId       String
-  company       Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  accountGroupOneId String
+  accountGroupOne  AccountGroupOne  @relation(fields:[accountGroupOneId],references:[id],onDelete:Restrict)
 
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
 
-createdAt DateTime @default(now())  @db.Timestamptz(6)
-}
-
-
-=======
-
-model AccountGroupOne {
-  id                  String          @id @default(uuid())
-  accountGroupOneName String
-  code                String
-  accountSubGroupId   String
-  accountSubGroup     AccountSubGroup @relation(fields: [accountSubGroupId], references: [id], onDelete: Cascade)
-  companyId           String
-  company             Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  createdAt           DateTime        @default(now()) @db.Timestamptz(6)
+  parentId            String?
+  parent              AccountGroupTwo? @relation("GroupTwoHierarchy",fields: [parentId],references: [id],onDelete: Restrict)
+  children            AccountGroupTwo[] @relation("GroupTwoHierarchy")
 
   @@unique([companyId, code])
-  @@unique([companyId, accountGroupOneName])
-  @@unique([id, companyId])
-  @@index([id, accountSubGroupId])
+  @@unique([companyId, accountGroupTwoName])
+  @@index([accountGroupOneId])
+  @@index([parentId])
 }
->>>>>>> subaccount-controller

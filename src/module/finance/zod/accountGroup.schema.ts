@@ -18,13 +18,9 @@ export const updateAccountGroupSchema = z
     groupName: z.string().optional()
   })
   .refine(
-    (data) =>
-      (data.schedule != null && data.primaryGroup == null) ||
-      (data.schedule == null && data.primaryGroup != null),
-    {
-      message: "Provide exactly one of schedule or primaryGroup",
-    }
-  );
+  (data) => data.schedule != null || data.primaryGroup != null,
+  { message: "Provide at least one of schedule or primaryGroup" }
+)
 
 export const deleteAccountGroupSchema = z.object({
   accountGroupId: z.string()
@@ -37,6 +33,6 @@ export const codeGenerateSchema = z.object({
 })
 
 export const getAccountGroupAllDataInThatCompanySchmea = z.object({
-  page: z.int().optional(),
-  limit: z.int().optional()
+  page: z.number().int().positive().optional(),
+limit: z.number().int().positive().optional()
 });

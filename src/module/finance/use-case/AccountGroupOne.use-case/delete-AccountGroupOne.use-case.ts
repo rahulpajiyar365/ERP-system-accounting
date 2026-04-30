@@ -1,18 +1,17 @@
 import { Request } from "express";
-import { deleteSubAccountGroupDto } from "../../dto/subAccountGroup.dto";
-import { subAccountGroupRepository } from "../../repository/subAccountGroup.repository";
+import { deleteAccountGroupOneDto } from "../../dto/accountGroupOne";
+import { AccountGroupOneRepository } from "../../repository/accountGroupOne.repository";
 
-
-
-export const deltesubAccountGroupUsecase=async  (
+export const deleteAccountGroupOneUsecase = async (
   params: {
     request: Request;
-  } & deleteSubAccountGroupDto,
-  companyId:string
-)=>{
-    const {subAccountGroupId} = params
-    const result = await subAccountGroupRepository.deleteSubAccountGroup({
-        subAccountGroupId ,companyId
-    });
-    return result; 
-}
+  } & deleteAccountGroupOneDto,
+  companyId: string
+) => {
+  const { accountGroupOneId } = params;
+  const result = await AccountGroupOneRepository.deleteAccountGroupOne({
+    accountGroupOneId,
+    companyId,
+  });
+  return result;
+};

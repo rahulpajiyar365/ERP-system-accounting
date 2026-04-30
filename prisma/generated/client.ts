@@ -71,3 +71,8 @@ export type AccountGroup = Prisma.AccountGroupModel
  * 
  */
 export type AccountSubGroup = Prisma.AccountSubGroupModel
+/**
+ * Model AccountGroupOne
+ * 
+ */
+export type AccountGroupOne = Prisma.AccountGroupOneModel

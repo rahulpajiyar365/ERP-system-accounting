@@ -1,6 +1,4 @@
 
-
-
 export const codeGenerator = async (groupName: string): Promise<string> => {
   if (!groupName || groupName.trim().length < 2) {
     throw new Error("groupName must have at least 2 characters");

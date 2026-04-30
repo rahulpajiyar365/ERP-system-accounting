@@ -19,6 +19,8 @@ import { protectedRouter } from "./module/auth/routes/protected.routes";
 import crypto from "crypto";
 import { accountRouter } from "./module/finance/routes/account.routes";
 import { subAccountRouter } from "./module/finance/routes/subAccount.routes";
+import { accountOneRouter } from "./module/finance/routes/accountGroupOne.routes";
+import { accountTwoRouter } from "./module/finance/routes/accountGroupTwo.routes";
 
 const app = express();
 
@@ -104,6 +106,9 @@ const protectedRateLimiter = rateLimit({
 app.use("/api/auth", authRateLimiter, authRouter);
 app.use("/api/account", accountRouter);
 app.use("/api/sub-account", subAccountRouter);
+app.use("/api/account-one",accountOneRouter);
+app.use("/api/account-two",accountTwoRouter);
+
 app.use(
   "/api",
   authMiddleware,

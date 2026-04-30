@@ -1,18 +1,17 @@
 import { Request } from "express";
-import { searchSubAccountGroupDataDto } from "../../dto/subAccountGroup.dto";
-import { subAccountGroupRepository } from "../../repository/subAccountGroup.repository";
+import { searchAccountGroupOneDataDto } from "../../dto/accountGroupOne";
+import { AccountGroupOneRepository } from "../../repository/accountGroupOne.repository";
 
-
-
-export const searchSubAccountGroupUsecase=async  (
+export const searchAccountGroupOneUsecase = async (
   params: {
     request: Request;
-  } & searchSubAccountGroupDataDto,
-  companyId:string
-)=>{
-    const {search} = params
-    const searchData = await subAccountGroupRepository.searchSubAccountGroup({
-        search,companyId
-    })
-    return searchData; 
-}
+  } & searchAccountGroupOneDataDto,
+  companyId: string
+) => {
+  const { search } = params;
+  const searchData = await AccountGroupOneRepository.searchAccountGroupOne({
+    search,
+    companyId,
+  });
+  return searchData;
+};

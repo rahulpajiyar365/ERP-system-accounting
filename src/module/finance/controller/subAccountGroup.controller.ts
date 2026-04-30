@@ -6,10 +6,10 @@ import { logger } from "../../../config/logger";
 import { createSubAccountGroupUsecase } from "../use-case/subGroup.use-case/create-subAccountGroup.use-case";
 import { getSubAccountGroupAllDataInThatCompanyUseCase } from "../use-case/subGroup.use-case/get-subAccountGroup.usecase";
 import { deltesubAccountGroupUsecase } from "../use-case/subGroup.use-case/delete-subAccountGroup.use-case";
-import { deletesubAccountGroupSchema, getSubAccountGroupAllDataInThatCompanySchmea, searchSubAccountGroupSchema, subAccountGroupSchema, subGroupCodeGeneratorSchema, updateSubAccountGroupSchema } from "../zod/subAccountGroup.schema";
+import { deletesubAccountGroupSchema, getSubAccountGroupAllDataInThatCompanySchema, searchSubAccountGroupSchema, subAccountGroupSchema, subGroupCodeGeneratorSchema, updateSubAccountGroupSchema } from "../zod/subAccountGroup.schema";
 import { updatesubAccountGroupUsecase } from "../use-case/subGroup.use-case/update-subAccountGroup.use-case";
 import { searchSubAccountGroupUsecase } from "../use-case/subGroup.use-case/search-subAccountGroup.usecase";
-// import { subGroupCodeGenerator } from "../use-case/subGroup.use-case/subGroup-codeGenerator.usecase";
+import { codeGenerator } from "../use-case/codeGenerator.usecase";
 
 export const subAccountGroupController = {
 
@@ -62,7 +62,7 @@ export const subAccountGroupController = {
     response: Response,
   ) {
     try {
-      const payload = getSubAccountGroupAllDataInThatCompanySchmea.parse(
+      const payload = getSubAccountGroupAllDataInThatCompanySchema.parse(
         request.body,
       );
       const data: any = {};
@@ -301,7 +301,7 @@ export const subAccountGroupController = {
     if (!request.auth?.companyId) {
       return response.status(401).json({ success: false });
     }
-    const code = await subGroupCodeGenerator(subGroupName);
+    const code = await codeGenerator(subGroupName);
     console.log(code);
     return response.status(200).json({
       success: true,

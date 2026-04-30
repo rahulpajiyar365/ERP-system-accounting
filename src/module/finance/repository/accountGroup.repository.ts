@@ -3,21 +3,14 @@ import { PrimaryGroup } from "../../../../prisma/generated/client";
 import { prisma } from "../../../config/prisma";
 
 export const accountGroupRepository = {
-<<<<<<< HEAD
-=======
  
->>>>>>> subaccount-controller
   createAccountGroup(data: {
     groupName: string;
     code: string;
     schedule: number;
     primaryGroup: PrimaryGroup;
-<<<<<<< HEAD
-  },  companyId: string) {
-=======
     companyId: string;
   }) {
->>>>>>> subaccount-controller
     return prisma.accountGroup.create({
       data,
     });
@@ -36,18 +29,6 @@ export const accountGroupRepository = {
     const safeLimit = Math.min(limit, 50);
     const skip = (page - 1) * safeLimit;
 
-<<<<<<< HEAD
-    getAccountGroup({
-      sortField = "schedule",
-      sortOrder = "asc",
-    }: {
-      sortField?: "groupName" | "code" | "schedule" | "primaryGroup";
-      sortOrder?: "asc" | "desc";
-    }, companyId: string) {
-    return prisma.accountGroup
-      .findMany({
-        select: {
-=======
     const [data, total] = await Promise.all([
       prisma.accountGroup.findMany({
         where: { companyId },
@@ -58,27 +39,10 @@ export const accountGroupRepository = {
         },
         select: {
           id: true,
->>>>>>> subaccount-controller
           groupName: true,
           code: true,
           schedule: true,
           primaryGroup: true,
-<<<<<<< HEAD
-        },
-        where:{companyId: companyId},
-        orderBy: {
-          [sortField]: sortOrder,
-        },
-      })
-      .then((data) =>
-        data.map((item) => ({
-          description: item.groupName,
-          code: item.code,
-          schedule: item.schedule,
-          PrimaryGroup: item.primaryGroup,
-        })),
-      );
-=======
           createdAt: true,
         },
       }),
@@ -166,6 +130,5 @@ export const accountGroupRepository = {
       },
       data: updateData,
     });
->>>>>>> subaccount-controller
   },
 };

@@ -1,27 +1,25 @@
-
 import { Request } from "express";
-import { subAccountGroupDto } from "../../dto/subAccountGroup.dto";
-import { subAccountGroupRepository } from "../../repository/subAccountGroup.repository";
+import { accountGroupOneDto } from "../../dto/accountGroupOne";
+import { AccountGroupOneRepository } from "../../repository/accountGroupOne.repository";
 
-export const createAccountGroup1Usecase = async (
+export const createAccountGroupOneUsecase = async (
   params: {
     request: Request;
-  } & subAccountGroupDto,
+  } & accountGroupOneDto,
   companyId: string
 ) => {
-  const { subGroupName, subAccountGroupId, code, accountGroupId } = params;
-  
-  if (!subGroupName || !code || !accountGroupId) {
-    throw new Error("Missing required fields: subGroupName, code, accountGroupId");
+  const { accountGroupOneName, subAccountGroupId, code } = params;
+
+  if (!accountGroupOneName || !code || !subAccountGroupId) {
+    throw new Error("Missing required fields: accountGroupOneName, code, subAccountGroupId");
   }
 
-  const subAccountGroup = await subAccountGroupRepository.createSubAccountGroup({
-    subGroupName,
-    subAccountGroupId
+  const accountGroupOne = await AccountGroupOneRepository.createAccountGroupOne({
+    accountGroupOneName,
     code,
-    accountGroupId,
+    accountSubGroupId: subAccountGroupId,
     companyId,
   });
-  
-  return subAccountGroup;
+
+  return accountGroupOne;
 };

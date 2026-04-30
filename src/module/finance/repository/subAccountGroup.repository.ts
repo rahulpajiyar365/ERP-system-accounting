@@ -63,6 +63,7 @@ export const subAccountGroupRepository = {
     return prisma.accountSubGroup.findMany({
       where: {
         companyId,
+        subGroupNameId
 
         ...(search && {
           OR: [

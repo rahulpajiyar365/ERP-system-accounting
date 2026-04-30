@@ -1,18 +1,18 @@
 import { prisma } from "../../../config/prisma";
 
 export const AccountGroupOneRepository = {
-  createSubAccountGroup(data: {
-    AccountGoupOneName: string;
+  createAccountGroupOne(data: {
+    accountGroupOneName: string;
     code: string;
-    accountGroupId: string;
+    accountSubGroupId: string;
     companyId: string;
   }) {
-    return prisma.accountSubGroup.create({
+    return prisma.accountGroupOne.create({
       data,
     });
   },
 
-  async getSubAccountGroupAllDataInThatCompany(
+  async getAccountGroupOneAllDataInThatCompany(
     params: {
       page?: number;
       limit?: number;
@@ -27,7 +27,7 @@ export const AccountGroupOneRepository = {
     const skip = (page - 1) * safeLimit;
 
     const [data, total] = await Promise.all([
-      prisma.accountSubGroup.findMany({
+      prisma.accountGroupOne.findMany({
         where: { companyId },
         skip,
         take: safeLimit,
@@ -36,12 +36,13 @@ export const AccountGroupOneRepository = {
         },
         select: {
           id: true,
-          subGroupName: true,
+          accountGroupOneName: true,
           code: true,
+          accountSubGroupId: true,
           createdAt: true,
         },
       }),
-      prisma.accountSubGroup.count({
+      prisma.accountGroupOne.count({
         where: { companyId },
       }),
     ]);
@@ -57,17 +58,17 @@ export const AccountGroupOneRepository = {
     };
   },
 
-  searchSubAccountGroup(params: { search?: string; companyId: string }) {
+  searchAccountGroupOne(params: { search?: string; companyId: string }) {
     const { search, companyId } = params;
 
-    return prisma.accountSubGroup.findMany({
+    return prisma.accountGroupOne.findMany({
       where: {
         companyId,
 
         ...(search && {
           OR: [
             {
-              subGroupName: {
+              accountGroupOneName: {
                 contains: search,
                 mode: "insensitive",
               },
@@ -82,48 +83,55 @@ export const AccountGroupOneRepository = {
         }),
       },
       orderBy: {
-        subGroupName: "asc",
+        accountGroupOneName: "asc",
       },
     });
   },
 
-  deleteSubAccountGroup(data: {
-    subAccountGroupId: string;
+  deleteAccountGroupOne(data: {
+    accountGroupOneId: string;
     companyId: string;
   }) {
-    return prisma.accountSubGroup.delete({
-      where: {
-        id_companyId: {
-          id: data.subAccountGroupId,
-          companyId: data.companyId,
-        },
-      },
-    });
+    
+    return prisma.accountGroupOne.delete({
+      where:{
+        id:data.accountGroupOneId
+      }
+    })
+  
   },
 
-  updateSubAccountGroup(data: {
-    subAccountGroupId: string;
+  async updateAccountGroupOne(data: {
+    accountGroupOneId: string;
     companyId: string;
-    accountGroupId?: string;
+    accountSubGroupId?: string;
   }) {
     const updateData: any = {};
 
-    if (data.accountGroupId != null) {
-      updateData.accountGroupId = data.accountGroupId;
+    if (data.accountSubGroupId != null) {
+      updateData.accountSubGroupId = data.accountSubGroupId;
     }
+    console.log(updateData)
 
     if (Object.keys(updateData).length === 0) {
       throw new Error("No fields provided for update");
     }
 
-    return prisma.accountSubGroup.update({
-      where: {
-        id_companyId: {
-          id: data.subAccountGroupId,
-          companyId: data.companyId,
-        },
-      },
-      data: updateData,
-    });
+    // return prisma.accountGroupOne.update({
+    //   where: {
+    //     id_companyId: {
+    //       id: data.accountGroupOneId,
+    //       companyId: data.companyId,
+    //     },
+    //   },
+    //   data: updateData,
+    // });
+ 
+    const result = await prisma.accountGroupOne.updateMany({
+  where: { id:data.accountGroupOneId, companyId :data.companyId},  
+  data: updateData
+
+})
+  return result;
   },
 };
