@@ -175,7 +175,6 @@ export type CompanyWhereInput = {
   isActive?: Prisma.BoolFilter<"Company"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   accountGroups?: Prisma.AccountGroupListRelationFilter
-  accountGroupOne?: Prisma.AccountGroupOneListRelationFilter
   accountSubGroups?: Prisma.AccountSubGroupListRelationFilter
   financialYears?: Prisma.FinancialYearListRelationFilter
   users?: Prisma.UserListRelationFilter
@@ -187,7 +186,6 @@ export type CompanyOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   accountGroups?: Prisma.AccountGroupOrderByRelationAggregateInput
-  accountGroupOne?: Prisma.AccountGroupOneOrderByRelationAggregateInput
   accountSubGroups?: Prisma.AccountSubGroupOrderByRelationAggregateInput
   financialYears?: Prisma.FinancialYearOrderByRelationAggregateInput
   users?: Prisma.UserOrderByRelationAggregateInput
@@ -202,7 +200,6 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"Company"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   accountGroups?: Prisma.AccountGroupListRelationFilter
-  accountGroupOne?: Prisma.AccountGroupOneListRelationFilter
   accountSubGroups?: Prisma.AccountSubGroupListRelationFilter
   financialYears?: Prisma.FinancialYearListRelationFilter
   users?: Prisma.UserListRelationFilter
@@ -234,7 +231,6 @@ export type CompanyCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   accountGroups?: Prisma.AccountGroupCreateNestedManyWithoutCompanyInput
-  accountGroupOne?: Prisma.AccountGroupOneCreateNestedManyWithoutCompanyInput
   accountSubGroups?: Prisma.AccountSubGroupCreateNestedManyWithoutCompanyInput
   financialYears?: Prisma.FinancialYearCreateNestedManyWithoutCompanyInput
   users?: Prisma.UserCreateNestedManyWithoutCompanyInput
@@ -246,7 +242,6 @@ export type CompanyUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   accountGroups?: Prisma.AccountGroupUncheckedCreateNestedManyWithoutCompanyInput
-  accountGroupOne?: Prisma.AccountGroupOneUncheckedCreateNestedManyWithoutCompanyInput
   accountSubGroups?: Prisma.AccountSubGroupUncheckedCreateNestedManyWithoutCompanyInput
   financialYears?: Prisma.FinancialYearUncheckedCreateNestedManyWithoutCompanyInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput
@@ -258,7 +253,6 @@ export type CompanyUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountGroups?: Prisma.AccountGroupUpdateManyWithoutCompanyNestedInput
-  accountGroupOne?: Prisma.AccountGroupOneUpdateManyWithoutCompanyNestedInput
   accountSubGroups?: Prisma.AccountSubGroupUpdateManyWithoutCompanyNestedInput
   financialYears?: Prisma.FinancialYearUpdateManyWithoutCompanyNestedInput
   users?: Prisma.UserUpdateManyWithoutCompanyNestedInput
@@ -270,7 +264,6 @@ export type CompanyUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountGroups?: Prisma.AccountGroupUncheckedUpdateManyWithoutCompanyNestedInput
-  accountGroupOne?: Prisma.AccountGroupOneUncheckedUpdateManyWithoutCompanyNestedInput
   accountSubGroups?: Prisma.AccountSubGroupUncheckedUpdateManyWithoutCompanyNestedInput
   financialYears?: Prisma.FinancialYearUncheckedUpdateManyWithoutCompanyNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput
@@ -391,27 +384,12 @@ export type CompanyUpdateOneRequiredWithoutAccountSubGroupsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutAccountSubGroupsInput, Prisma.CompanyUpdateWithoutAccountSubGroupsInput>, Prisma.CompanyUncheckedUpdateWithoutAccountSubGroupsInput>
 }
 
-export type CompanyCreateNestedOneWithoutAccountGroupOneInput = {
-  create?: Prisma.XOR<Prisma.CompanyCreateWithoutAccountGroupOneInput, Prisma.CompanyUncheckedCreateWithoutAccountGroupOneInput>
-  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutAccountGroupOneInput
-  connect?: Prisma.CompanyWhereUniqueInput
-}
-
-export type CompanyUpdateOneRequiredWithoutAccountGroupOneNestedInput = {
-  create?: Prisma.XOR<Prisma.CompanyCreateWithoutAccountGroupOneInput, Prisma.CompanyUncheckedCreateWithoutAccountGroupOneInput>
-  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutAccountGroupOneInput
-  upsert?: Prisma.CompanyUpsertWithoutAccountGroupOneInput
-  connect?: Prisma.CompanyWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutAccountGroupOneInput, Prisma.CompanyUpdateWithoutAccountGroupOneInput>, Prisma.CompanyUncheckedUpdateWithoutAccountGroupOneInput>
-}
-
 export type CompanyCreateWithoutFinancialYearsInput = {
   id?: string
   name: string
   isActive?: boolean
   createdAt?: Date | string
   accountGroups?: Prisma.AccountGroupCreateNestedManyWithoutCompanyInput
-  accountGroupOne?: Prisma.AccountGroupOneCreateNestedManyWithoutCompanyInput
   accountSubGroups?: Prisma.AccountSubGroupCreateNestedManyWithoutCompanyInput
   users?: Prisma.UserCreateNestedManyWithoutCompanyInput
 }
@@ -422,7 +400,6 @@ export type CompanyUncheckedCreateWithoutFinancialYearsInput = {
   isActive?: boolean
   createdAt?: Date | string
   accountGroups?: Prisma.AccountGroupUncheckedCreateNestedManyWithoutCompanyInput
-  accountGroupOne?: Prisma.AccountGroupOneUncheckedCreateNestedManyWithoutCompanyInput
   accountSubGroups?: Prisma.AccountSubGroupUncheckedCreateNestedManyWithoutCompanyInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput
 }
@@ -449,7 +426,6 @@ export type CompanyUpdateWithoutFinancialYearsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountGroups?: Prisma.AccountGroupUpdateManyWithoutCompanyNestedInput
-  accountGroupOne?: Prisma.AccountGroupOneUpdateManyWithoutCompanyNestedInput
   accountSubGroups?: Prisma.AccountSubGroupUpdateManyWithoutCompanyNestedInput
   users?: Prisma.UserUpdateManyWithoutCompanyNestedInput
 }
@@ -460,7 +436,6 @@ export type CompanyUncheckedUpdateWithoutFinancialYearsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountGroups?: Prisma.AccountGroupUncheckedUpdateManyWithoutCompanyNestedInput
-  accountGroupOne?: Prisma.AccountGroupOneUncheckedUpdateManyWithoutCompanyNestedInput
   accountSubGroups?: Prisma.AccountSubGroupUncheckedUpdateManyWithoutCompanyNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput
 }
@@ -471,7 +446,6 @@ export type CompanyCreateWithoutUsersInput = {
   isActive?: boolean
   createdAt?: Date | string
   accountGroups?: Prisma.AccountGroupCreateNestedManyWithoutCompanyInput
-  accountGroupOne?: Prisma.AccountGroupOneCreateNestedManyWithoutCompanyInput
   accountSubGroups?: Prisma.AccountSubGroupCreateNestedManyWithoutCompanyInput
   financialYears?: Prisma.FinancialYearCreateNestedManyWithoutCompanyInput
 }
@@ -482,7 +456,6 @@ export type CompanyUncheckedCreateWithoutUsersInput = {
   isActive?: boolean
   createdAt?: Date | string
   accountGroups?: Prisma.AccountGroupUncheckedCreateNestedManyWithoutCompanyInput
-  accountGroupOne?: Prisma.AccountGroupOneUncheckedCreateNestedManyWithoutCompanyInput
   accountSubGroups?: Prisma.AccountSubGroupUncheckedCreateNestedManyWithoutCompanyInput
   financialYears?: Prisma.FinancialYearUncheckedCreateNestedManyWithoutCompanyInput
 }
@@ -509,7 +482,6 @@ export type CompanyUpdateWithoutUsersInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountGroups?: Prisma.AccountGroupUpdateManyWithoutCompanyNestedInput
-  accountGroupOne?: Prisma.AccountGroupOneUpdateManyWithoutCompanyNestedInput
   accountSubGroups?: Prisma.AccountSubGroupUpdateManyWithoutCompanyNestedInput
   financialYears?: Prisma.FinancialYearUpdateManyWithoutCompanyNestedInput
 }
@@ -520,7 +492,6 @@ export type CompanyUncheckedUpdateWithoutUsersInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountGroups?: Prisma.AccountGroupUncheckedUpdateManyWithoutCompanyNestedInput
-  accountGroupOne?: Prisma.AccountGroupOneUncheckedUpdateManyWithoutCompanyNestedInput
   accountSubGroups?: Prisma.AccountSubGroupUncheckedUpdateManyWithoutCompanyNestedInput
   financialYears?: Prisma.FinancialYearUncheckedUpdateManyWithoutCompanyNestedInput
 }
@@ -530,7 +501,6 @@ export type CompanyCreateWithoutAccountGroupsInput = {
   name: string
   isActive?: boolean
   createdAt?: Date | string
-  accountGroupOne?: Prisma.AccountGroupOneCreateNestedManyWithoutCompanyInput
   accountSubGroups?: Prisma.AccountSubGroupCreateNestedManyWithoutCompanyInput
   financialYears?: Prisma.FinancialYearCreateNestedManyWithoutCompanyInput
   users?: Prisma.UserCreateNestedManyWithoutCompanyInput
@@ -541,7 +511,6 @@ export type CompanyUncheckedCreateWithoutAccountGroupsInput = {
   name: string
   isActive?: boolean
   createdAt?: Date | string
-  accountGroupOne?: Prisma.AccountGroupOneUncheckedCreateNestedManyWithoutCompanyInput
   accountSubGroups?: Prisma.AccountSubGroupUncheckedCreateNestedManyWithoutCompanyInput
   financialYears?: Prisma.FinancialYearUncheckedCreateNestedManyWithoutCompanyInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput
@@ -568,7 +537,6 @@ export type CompanyUpdateWithoutAccountGroupsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  accountGroupOne?: Prisma.AccountGroupOneUpdateManyWithoutCompanyNestedInput
   accountSubGroups?: Prisma.AccountSubGroupUpdateManyWithoutCompanyNestedInput
   financialYears?: Prisma.FinancialYearUpdateManyWithoutCompanyNestedInput
   users?: Prisma.UserUpdateManyWithoutCompanyNestedInput
@@ -579,7 +547,6 @@ export type CompanyUncheckedUpdateWithoutAccountGroupsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  accountGroupOne?: Prisma.AccountGroupOneUncheckedUpdateManyWithoutCompanyNestedInput
   accountSubGroups?: Prisma.AccountSubGroupUncheckedUpdateManyWithoutCompanyNestedInput
   financialYears?: Prisma.FinancialYearUncheckedUpdateManyWithoutCompanyNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput
@@ -591,7 +558,6 @@ export type CompanyCreateWithoutAccountSubGroupsInput = {
   isActive?: boolean
   createdAt?: Date | string
   accountGroups?: Prisma.AccountGroupCreateNestedManyWithoutCompanyInput
-  accountGroupOne?: Prisma.AccountGroupOneCreateNestedManyWithoutCompanyInput
   financialYears?: Prisma.FinancialYearCreateNestedManyWithoutCompanyInput
   users?: Prisma.UserCreateNestedManyWithoutCompanyInput
 }
@@ -602,7 +568,6 @@ export type CompanyUncheckedCreateWithoutAccountSubGroupsInput = {
   isActive?: boolean
   createdAt?: Date | string
   accountGroups?: Prisma.AccountGroupUncheckedCreateNestedManyWithoutCompanyInput
-  accountGroupOne?: Prisma.AccountGroupOneUncheckedCreateNestedManyWithoutCompanyInput
   financialYears?: Prisma.FinancialYearUncheckedCreateNestedManyWithoutCompanyInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput
 }
@@ -629,7 +594,6 @@ export type CompanyUpdateWithoutAccountSubGroupsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountGroups?: Prisma.AccountGroupUpdateManyWithoutCompanyNestedInput
-  accountGroupOne?: Prisma.AccountGroupOneUpdateManyWithoutCompanyNestedInput
   financialYears?: Prisma.FinancialYearUpdateManyWithoutCompanyNestedInput
   users?: Prisma.UserUpdateManyWithoutCompanyNestedInput
 }
@@ -640,67 +604,6 @@ export type CompanyUncheckedUpdateWithoutAccountSubGroupsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountGroups?: Prisma.AccountGroupUncheckedUpdateManyWithoutCompanyNestedInput
-  accountGroupOne?: Prisma.AccountGroupOneUncheckedUpdateManyWithoutCompanyNestedInput
-  financialYears?: Prisma.FinancialYearUncheckedUpdateManyWithoutCompanyNestedInput
-  users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput
-}
-
-export type CompanyCreateWithoutAccountGroupOneInput = {
-  id?: string
-  name: string
-  isActive?: boolean
-  createdAt?: Date | string
-  accountGroups?: Prisma.AccountGroupCreateNestedManyWithoutCompanyInput
-  accountSubGroups?: Prisma.AccountSubGroupCreateNestedManyWithoutCompanyInput
-  financialYears?: Prisma.FinancialYearCreateNestedManyWithoutCompanyInput
-  users?: Prisma.UserCreateNestedManyWithoutCompanyInput
-}
-
-export type CompanyUncheckedCreateWithoutAccountGroupOneInput = {
-  id?: string
-  name: string
-  isActive?: boolean
-  createdAt?: Date | string
-  accountGroups?: Prisma.AccountGroupUncheckedCreateNestedManyWithoutCompanyInput
-  accountSubGroups?: Prisma.AccountSubGroupUncheckedCreateNestedManyWithoutCompanyInput
-  financialYears?: Prisma.FinancialYearUncheckedCreateNestedManyWithoutCompanyInput
-  users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput
-}
-
-export type CompanyCreateOrConnectWithoutAccountGroupOneInput = {
-  where: Prisma.CompanyWhereUniqueInput
-  create: Prisma.XOR<Prisma.CompanyCreateWithoutAccountGroupOneInput, Prisma.CompanyUncheckedCreateWithoutAccountGroupOneInput>
-}
-
-export type CompanyUpsertWithoutAccountGroupOneInput = {
-  update: Prisma.XOR<Prisma.CompanyUpdateWithoutAccountGroupOneInput, Prisma.CompanyUncheckedUpdateWithoutAccountGroupOneInput>
-  create: Prisma.XOR<Prisma.CompanyCreateWithoutAccountGroupOneInput, Prisma.CompanyUncheckedCreateWithoutAccountGroupOneInput>
-  where?: Prisma.CompanyWhereInput
-}
-
-export type CompanyUpdateToOneWithWhereWithoutAccountGroupOneInput = {
-  where?: Prisma.CompanyWhereInput
-  data: Prisma.XOR<Prisma.CompanyUpdateWithoutAccountGroupOneInput, Prisma.CompanyUncheckedUpdateWithoutAccountGroupOneInput>
-}
-
-export type CompanyUpdateWithoutAccountGroupOneInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  accountGroups?: Prisma.AccountGroupUpdateManyWithoutCompanyNestedInput
-  accountSubGroups?: Prisma.AccountSubGroupUpdateManyWithoutCompanyNestedInput
-  financialYears?: Prisma.FinancialYearUpdateManyWithoutCompanyNestedInput
-  users?: Prisma.UserUpdateManyWithoutCompanyNestedInput
-}
-
-export type CompanyUncheckedUpdateWithoutAccountGroupOneInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  accountGroups?: Prisma.AccountGroupUncheckedUpdateManyWithoutCompanyNestedInput
-  accountSubGroups?: Prisma.AccountSubGroupUncheckedUpdateManyWithoutCompanyNestedInput
   financialYears?: Prisma.FinancialYearUncheckedUpdateManyWithoutCompanyNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput
 }
@@ -712,7 +615,6 @@ export type CompanyUncheckedUpdateWithoutAccountGroupOneInput = {
 
 export type CompanyCountOutputType = {
   accountGroups: number
-  accountGroupOne: number
   accountSubGroups: number
   financialYears: number
   users: number
@@ -720,7 +622,6 @@ export type CompanyCountOutputType = {
 
 export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accountGroups?: boolean | CompanyCountOutputTypeCountAccountGroupsArgs
-  accountGroupOne?: boolean | CompanyCountOutputTypeCountAccountGroupOneArgs
   accountSubGroups?: boolean | CompanyCountOutputTypeCountAccountSubGroupsArgs
   financialYears?: boolean | CompanyCountOutputTypeCountFinancialYearsArgs
   users?: boolean | CompanyCountOutputTypeCountUsersArgs
@@ -741,13 +642,6 @@ export type CompanyCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
  */
 export type CompanyCountOutputTypeCountAccountGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AccountGroupWhereInput
-}
-
-/**
- * CompanyCountOutputType without action
- */
-export type CompanyCountOutputTypeCountAccountGroupOneArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AccountGroupOneWhereInput
 }
 
 /**
@@ -778,7 +672,6 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   isActive?: boolean
   createdAt?: boolean
   accountGroups?: boolean | Prisma.Company$accountGroupsArgs<ExtArgs>
-  accountGroupOne?: boolean | Prisma.Company$accountGroupOneArgs<ExtArgs>
   accountSubGroups?: boolean | Prisma.Company$accountSubGroupsArgs<ExtArgs>
   financialYears?: boolean | Prisma.Company$financialYearsArgs<ExtArgs>
   users?: boolean | Prisma.Company$usersArgs<ExtArgs>
@@ -809,7 +702,6 @@ export type CompanySelectScalar = {
 export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "isActive" | "createdAt", ExtArgs["result"]["company"]>
 export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accountGroups?: boolean | Prisma.Company$accountGroupsArgs<ExtArgs>
-  accountGroupOne?: boolean | Prisma.Company$accountGroupOneArgs<ExtArgs>
   accountSubGroups?: boolean | Prisma.Company$accountSubGroupsArgs<ExtArgs>
   financialYears?: boolean | Prisma.Company$financialYearsArgs<ExtArgs>
   users?: boolean | Prisma.Company$usersArgs<ExtArgs>
@@ -822,7 +714,6 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Company"
   objects: {
     accountGroups: Prisma.$AccountGroupPayload<ExtArgs>[]
-    accountGroupOne: Prisma.$AccountGroupOnePayload<ExtArgs>[]
     accountSubGroups: Prisma.$AccountSubGroupPayload<ExtArgs>[]
     financialYears: Prisma.$FinancialYearPayload<ExtArgs>[]
     users: Prisma.$UserPayload<ExtArgs>[]
@@ -1227,7 +1118,6 @@ readonly fields: CompanyFieldRefs;
 export interface Prisma__CompanyClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   accountGroups<T extends Prisma.Company$accountGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$accountGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  accountGroupOne<T extends Prisma.Company$accountGroupOneArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$accountGroupOneArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountGroupOnePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accountSubGroups<T extends Prisma.Company$accountSubGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$accountSubGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountSubGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   financialYears<T extends Prisma.Company$financialYearsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$financialYearsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinancialYearPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   users<T extends Prisma.Company$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1678,30 +1568,6 @@ export type Company$accountGroupsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.AccountGroupScalarFieldEnum | Prisma.AccountGroupScalarFieldEnum[]
-}
-
-/**
- * Company.accountGroupOne
- */
-export type Company$accountGroupOneArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AccountGroupOne
-   */
-  select?: Prisma.AccountGroupOneSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the AccountGroupOne
-   */
-  omit?: Prisma.AccountGroupOneOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AccountGroupOneInclude<ExtArgs> | null
-  where?: Prisma.AccountGroupOneWhereInput
-  orderBy?: Prisma.AccountGroupOneOrderByWithRelationInput | Prisma.AccountGroupOneOrderByWithRelationInput[]
-  cursor?: Prisma.AccountGroupOneWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AccountGroupOneScalarFieldEnum | Prisma.AccountGroupOneScalarFieldEnum[]
 }
 
 /**
